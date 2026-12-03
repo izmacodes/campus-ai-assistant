@@ -252,6 +252,8 @@ def resume_enquiry(
         )
         new_status = "rejected"
 
+    st.setdefault("student_email", existing.get("student_email", "student.demo@campus.edu"))
+    st.setdefault("question", existing.get("question", ""))
     st["human_decision"] = norm_decision
     st["staff_notes"] = staff_notes.strip()
     st["final_answer"] = final_ans
