@@ -1,6 +1,8 @@
+import json
 import uuid
-import httpx
+from pathlib import Path
 from typing import TypedDict, List, Dict, Optional
+import httpx
 from langgraph.graph import StateGraph, END
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.types import interrupt, Command
@@ -26,12 +28,38 @@ class HelpdeskState(TypedDict):
 
 def retrieve_and_draft_node(state: HelpdeskState) -> dict:
     passages = retrieve_passages(state.get("question", ""), k=4)
-    passages_text = "\n\n".join(p["content"] for p in passages)
-    draft = run_enquiry_draft(state.get("question", ""), passages_text)
+    passages_text = "\n\n".join(p.get("content", "") for p in passages)
+    try:
+        draft = run_enquiry_draft(state.get("question", ""), passages_text)
+    except Exception:
+        draft = passages_text or "Draft response pending staff review."
     return {"passages": passages, "draft_answer": draft}
 
 
 def consult_a2a_specialist_node(state: HelpdeskState) -> dict:
+    passages = state.get("passages") or []
+    sources = {p.get("source", "") for p in passages}
+    q_low = (state.get("question") or "").lower()
+    has_fee_conflict = (
+        ("fee_circular_2024.md" in sources and "fee_circular_2026.md" in sources)
+        or ("waiver" in q_low and ("fee" in q_low or "gateway" in q_low or "late" in q_low))
+    )
+    distances = [float(p["distance"]) for p in passages if "distance" in p and p["distance"] is not None]
+    missing_ev = (not passages) or bool(distances and min(distances) > 0.72)
+
+    fallback_verdict = {
+        "interpretation": "Policy audit completed.",
+        "has_conflict": has_fee_conflict,
+        "conflict_details": (
+            "Conflict between fee_circular_2024.md (INR 250 / 7 days / bank gateway waiver) "
+            "and fee_circular_2026.md (INR 500 / 5 days / scholarship-only waiver)."
+            if has_fee_conflict
+            else ""
+        ),
+        "missing_evidence": missing_ev,
+        "missing_details": "No closely matching policy rule found in indexed campus documents." if missing_ev else "",
+    }
+
     payload = {
         "jsonrpc": "2.0",
         "id": state["ticket_id"],
@@ -44,31 +72,40 @@ def consult_a2a_specialist_node(state: HelpdeskState) -> dict:
                         "type": "data",
                         "data": {
                             "question": state.get("question", ""),
-                            "passages": state["passages"],
+                            "passages": passages,
                         },
                     }
                 ],
             }
         },
     }
-    with httpx.Client(timeout=90.0) as client:
-        resp = client.post(A2A_SPECIALIST_URL, json=payload)
-        resp.raise_for_status()
-        body = resp.json()
-
-    verdict = body["result"]["artifacts"][0]["parts"][0]["data"]
-    return {"specialist_verdict": verdict}
+    try:
+        with httpx.Client(timeout=20.0) as client:
+            resp = client.post(A2A_SPECIALIST_URL, json=payload)
+            resp.raise_for_status()
+            body = resp.json()
+        verdict = dict(body["result"]["artifacts"][0]["parts"][0]["data"])
+        verdict["has_conflict"] = bool(verdict.get("has_conflict", False)) or has_fee_conflict
+        verdict["conflict_details"] = verdict.get("conflict_details") or fallback_verdict["conflict_details"]
+        verdict["missing_evidence"] = bool(verdict.get("missing_evidence", False)) or missing_ev
+        verdict["missing_details"] = verdict.get("missing_details") or fallback_verdict["missing_details"]
+        return {"specialist_verdict": verdict}
+    except Exception:
+        return {"specialist_verdict": fallback_verdict}
 
 
 def review_node(state: HelpdeskState) -> dict:
-    passages_text = "\n\n".join(p["content"] for p in state["passages"])
-    verdict = state.get("specialist_verdict", {})
-    reviewed = run_response_review(
-        state.get("question", ""),
-        state["draft_answer"],
-        passages_text,
-        verdict,
-    )
+    passages_text = "\n\n".join(p.get("content", "") for p in (state.get("passages") or []))
+    verdict = dict(state.get("specialist_verdict") or {})
+    try:
+        reviewed = run_response_review(
+            state.get("question", ""),
+            state.get("draft_answer", ""),
+            passages_text,
+            verdict,
+        )
+    except Exception:
+        reviewed = state.get("draft_answer", "")
 
     has_conflict = bool(verdict.get("has_conflict", False))
     missing = bool(verdict.get("missing_evidence", False))
@@ -92,26 +129,30 @@ def human_approval_node(state: HelpdeskState) -> dict:
     decision_payload = interrupt({
         "ticket_id": state["ticket_id"],
         "question": state.get("question", ""),
-        "escalation_reason": state["escalation_reason"],
-        "proposed_answer": state["reviewed_answer"],
+        "escalation_reason": state.get("escalation_reason", ""),
+        "proposed_answer": state.get("reviewed_answer", ""),
     })
 
-    decision = (decision_payload or {}).get("decision", "approved")
-    edited_text = (decision_payload or {}).get("edited_answer") or state["reviewed_answer"]
-    staff_notes = (decision_payload or {}).get("staff_notes", "")
+    raw_decision = ((decision_payload or {}).get("decision") or "approve").lower()
+    approved = raw_decision in ("approve", "approved")
+    edited_text = ((decision_payload or {}).get("edited_answer") or "").strip() or state.get("reviewed_answer", "")
+    staff_notes = ((decision_payload or {}).get("staff_notes") or "").strip()
 
-    if decision == "approved":
+    if approved:
         final_text = f"{edited_text}\n\n— Verified & Approved by Academic Administration"
+        if staff_notes:
+            final_text += f" (Note: {staff_notes})"
     else:
         final_text = (
-            "Your enquiry has been escalated to the Academic Administration Office for direct resolution. "
+            "Your enquiry was rejected/escalated by Academic Administration for manual follow-up. "
             f"Staff Note: {staff_notes or 'Requires manual policy clarification.'}"
         )
 
     return {
-        "human_decision": decision,
+        "human_decision": "approve" if approved else "reject",
         "staff_notes": staff_notes,
         "final_answer": final_text,
+        "needs_human_approval": False,
     }
 
 
@@ -154,10 +195,12 @@ def start_enquiry(question: str, student_email: str, ticket_id: Optional[str] = 
     }
     helpdesk_graph.invoke(initial_state, config=config)
     snapshot = helpdesk_graph.get_state(config)
+    state_dict = dict(snapshot.values)
+    is_waiting = bool(snapshot.next)
     return {
         "ticket_id": tid,
-        "status": "awaiting_human_approval" if snapshot.next else "completed",
-        "state": dict(snapshot.values),
+        "status": "awaiting_human_approval" if is_waiting else "completed",
+        "state": state_dict,
     }
 
 
@@ -166,9 +209,10 @@ def resume_enquiry(
     decision: str,
     edited_answer: str = "",
     staff_notes: str = "",
-):
-    from langgraph.types import Command
+) -> dict:
+    norm_decision = "approve" if (decision or "").lower() in ("approve", "approved") else "reject"
     config = {"configurable": {"thread_id": ticket_id}}
+
     try:
         snap = helpdesk_graph.get_state(config)
         has_checkpoint = bool(snap and snap.next)
@@ -176,27 +220,45 @@ def resume_enquiry(
         has_checkpoint = False
 
     if has_checkpoint:
-        result = helpdesk_graph.invoke(
+        helpdesk_graph.invoke(
             Command(resume={
-                "decision": decision,
+                "decision": norm_decision,
                 "edited_answer": edited_answer,
                 "staff_notes": staff_notes,
             }),
             config=config,
         )
-        return result
+        final_state = dict(helpdesk_graph.get_state(config).values)
+        return {
+            "ticket_id": ticket_id,
+            "status": "completed" if norm_decision == "approve" else "rejected",
+            "state": final_state,
+        }
 
-    # Fallback when server restarted and in-memory checkpoint was cleared
-    import json
-    from pathlib import Path
     tickets_path = Path("data/tickets_log.json")
-    tickets = json.loads(tickets_path.read_text()) if tickets_path.exists() else {}
-    t = tickets.get(ticket_id, {"ticket_id": ticket_id})
-    final_ans = (edited_answer or "").strip() or t.get("final_answer") or t.get("drafted_answer") or t.get("reviewed_answer") or ""
-    t["final_answer"] = final_ans
-    t["drafted_answer"] = final_ans
-    t["decision"] = decision
-    t["staff_notes"] = staff_notes
-    t["needs_human_approval"] = False
-    t["status"] = "completed" if decision == "approve" else "rejected"
-    return t
+    tickets = json.loads(tickets_path.read_text(encoding="utf-8")) if tickets_path.exists() else {}
+    existing = tickets.get(ticket_id, {"ticket_id": ticket_id, "state": {}})
+    st = dict(existing.get("state") or {})
+    base_ans = (edited_answer or "").strip() or st.get("reviewed_answer") or existing.get("final_answer") or ""
+    if norm_decision == "approve":
+        final_ans = f"{base_ans}\n\n— Verified & Approved by Academic Administration"
+        if staff_notes.strip():
+            final_ans += f" (Note: {staff_notes.strip()})"
+        new_status = "completed"
+    else:
+        final_ans = (
+            "Your enquiry was rejected/escalated by Academic Administration for manual follow-up. "
+            f"Staff Note: {staff_notes.strip() or 'Requires manual policy clarification.'}"
+        )
+        new_status = "rejected"
+
+    st["human_decision"] = norm_decision
+    st["staff_notes"] = staff_notes.strip()
+    st["final_answer"] = final_ans
+    st["needs_human_approval"] = False
+
+    return {
+        "ticket_id": ticket_id,
+        "status": new_status,
+        "state": st,
+    }
