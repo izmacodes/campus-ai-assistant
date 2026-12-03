@@ -6,8 +6,16 @@ if [ ! -d ".venv" ]; then
   python3 -m venv .venv
 fi
 source .venv/bin/activate
+
 if [ -f "requirements.txt" ]; then
   pip install -q -r requirements.txt
+fi
+
+if command -v ollama >/dev/null 2>&1; then
+  if ! curl -sf http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
+    ollama serve > /tmp/ollama.log 2>&1 &
+    sleep 2
+  fi
 fi
 
 for port in 8000 8001 5678; do
@@ -24,8 +32,8 @@ if command -v npx >/dev/null 2>&1; then
   npx -y n8n > /tmp/n8n.log 2>&1 &
 fi
 
-for i in $(seq 1 25); do
-  if curl -sf http://127.0.0.1:8000/api/tickets >/dev/null 2>&1; then
+for i in $(seq 1 30); do
+  if curl -sf http://127.0.0.1:8000/api/tickets >/dev/null 2>&1 && curl -sf http://127.0.0.1:8001/.well-known/agent.json >/dev/null 2>&1; then
     break
   fi
   sleep 1
@@ -38,5 +46,5 @@ echo "  Portal / API  : http://127.0.0.1:8000"
 echo "  A2A Specialist: http://127.0.0.1:8001/docs"
 echo "  n8n Workflow  : http://localhost:5678"
 echo "=========================================="
-open "http://127.0.0.1:8000/?t=$(date +%s)" 2>/dev/null || true
+open "http://127.0.0.1:8000/?v=$(date +%s)" 2>/dev/null || true
 wait
