@@ -480,23 +480,19 @@
           </div>
           <div id="docs-list"></div>
         </div>
-      </section>
-
-      <!-- STUDENT: MY SUBMITTED TICKETS -->
-      <section id="student-tickets-section" class="hidden" style="margin-top:1.25rem;">
-        <div class="panel">
-          <div class="out-head" style="margin-bottom:0.85rem;">
-            <div>
-              <div class="eyebrow" style="margin-bottom:0.1rem;">Live Ticket Status</div>
-              <h2 style="font-family:'Fraunces',Georgia,serif; font-size:1.25rem;">My Submitted Enquiries & Staff Decisions</h2>
-            </div>
-            <button class="btn-ghost" onclick="loadTickets()">Refresh Status</button>
+            <div id="student-tickets-section" class="panel" style="margin-top:1.15rem; grid-column: 1 / -1;">
+        <div class="out-head" style="margin-bottom:0.85rem;">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.1rem;">Live Ticket Status</div>
+            <h2 style="font-family:'Fraunces',Georgia,serif; font-size:1.25rem;">My Submitted Enquiries & Staff Decisions</h2>
           </div>
-          <div id="student-ticket-list"></div>
+          <button class="btn-ghost" onclick="loadTickets()">Refresh Status</button>
         </div>
-      </section>
+        <div id="student-ticket-list"></div>
+      </div>
+    </section>
 
-      <!-- ADMIN: STAFF APPROVAL QUEUE -->
+    <!-- ADMIN: STAFF APPROVAL QUEUE -->
       <section id="view-queue" class="hidden" style="margin-top:1.25rem;">
         <div class="panel">
           <div class="out-head" style="margin-bottom:1rem;">
@@ -571,7 +567,7 @@ Students taking full-time internships during semester weeks must submit an offer
       loginEl.classList.add("hidden");
       appEl.classList.remove("hidden");
 
-      const isAdmin = role === "admin";
+      const isAdmin = role === "admin"; const _stSec = document.getElementById("student-tickets-section"); if (_stSec) _stSec.classList.toggle("hidden", isAdmin);
       document.getElementById("admin-tabs").classList.toggle("hidden", !isAdmin);
       document.getElementById("role-badge").textContent = isAdmin ? "Admin / Staff" : "Student";
       document.getElementById("portal-eyebrow").textContent = isAdmin ? "Administration & Audit Console" : "Student Advisory Desk";
