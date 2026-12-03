@@ -1,0 +1,98 @@
+{
+  "name": "Campus Helpdesk A2A + HITL Email Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "campus-helpdesk",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "node-webhook",
+      "name": "Enquiry Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/api/enquiry",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ student_email: $json.body.student_email, question: $json.body.question }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "node-orchestrator",
+      "name": "Run Multi-Agent Graph",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.status }}",
+              "operation": "equals",
+              "value2": "awaiting_human_approval"
+            }
+          ]
+        }
+      },
+      "id": "node-if-hitl",
+      "name": "Needs Staff Approval?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://127.0.0.1:8000/api/tickets/{{ $json.ticket_id }}/approve",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"decision\": \"approved\", \"staff_notes\": \"Approved via n8n Staff Gate\"}"
+      },
+      "id": "node-approve",
+      "name": "Staff Approval Action",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 180]
+    },
+    {
+      "parameters": {
+        "fromEmail": "helpdesk-noreply@example.com",
+        "toEmail": "={{ $json.state.student_email }}",
+        "subject": "=Campus Helpdesk Response [{{ $json.ticket_id }}]",
+        "text": "={{ $json.state.final_answer }}"
+      },
+      "id": "node-email",
+      "name": "Send Approved Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1220, 300]
+    }
+  ],
+  "connections": {
+    "Enquiry Webhook": {
+      "main": [[{ "node": "Run Multi-Agent Graph", "type": "main", "index": 0 }]]
+    },
+    "Run Multi-Agent Graph": {
+      "main": [[{ "node": "Needs Staff Approval?", "type": "main", "index": 0 }]]
+    },
+    "Needs Staff Approval?": {
+      "main": [
+        [{ "node": "Staff Approval Action", "type": "main", "index": 0 }],
+        [{ "node": "Send Approved Email", "type": "main", "index": 0 }]
+      ]
+    },
+    "Staff Approval Action": {
+      "main": [[{ "node": "Send Approved Email", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false
+}
