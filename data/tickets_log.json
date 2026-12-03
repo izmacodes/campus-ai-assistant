@@ -1254,5 +1254,105 @@
       "final_answer": "Your enquiry was rejected/escalated by Academic Administration for manual follow-up. Staff Note: no"
     },
     "updated_at": "2026-12-03T19:35:31.991322+00:00"
+  },
+  "TKT-D00579": {
+    "ticket_id": "TKT-D00579",
+    "status": "completed",
+    "state": {
+      "ticket_id": "TKT-D00579",
+      "student_email": "student.demo@campus.edu",
+      "question": "\"What is the weekend curfew timing for first-year hostel residents?\"",
+      "passages": [
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.3322
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.6617
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 0.8639
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.9019
+        }
+      ],
+      "draft_answer": "To determine the weekend curfew timing for first-year hostel residents, we refer to the hostel rules as stated in the [hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings] passage.\n\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\nNo additional information is provided in the passages regarding weekend curfew timing for first-year hostel residents.",
+      "specialist_verdict": {
+        "interpretation": "The weekend curfew timing for first-year hostel residents is 10:30 PM.",
+        "has_conflict": false,
+        "conflict_details": "",
+        "missing_evidence": false,
+        "missing_details": ""
+      },
+      "reviewed_answer": "To determine the weekend curfew timing for first-year hostel residents, we refer to the hostel rules as stated in the [hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings] passage.\n\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\nNo additional information is provided in the passages regarding weekend curfew timing for first-year hostel residents.\n\nA2A Verdict:\n{'interpretation': 'The weekend curfew timing for first-year hostel residents is 10:30 PM.', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': False, 'missing_details': ''}\nPassages:\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.\n\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n**Conflict/ Missing Evidence Note:** The provided A2A verdict indicates that the weekend curfew timing for first-year hostel residents is 10:30 PM. However, there is no direct information in the passages regarding this specific timing. The passage only mentions the general curfew timing for first-year residents (10:30 PM on weekends) and senior residents (11:00 PM with biometric sign-in). Therefore, the rule for first-year residents is not explicitly stated in the provided passages, and it is unclear if there is a specific curfew timing for them. **Staff Review Required:** The rule for first-year hostel residents regarding weekend curfew timing is not explicitly stated in the provided passages, and it is unclear if there is a specific curfew timing for them. Staff review is required to clarify this rule.",
+      "needs_human_approval": false,
+      "escalation_reason": "Verified against official circulars",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": "To determine the weekend curfew timing for first-year hostel residents, we refer to the hostel rules as stated in the [hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings] passage.\n\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\nNo additional information is provided in the passages regarding weekend curfew timing for first-year hostel residents.\n\nA2A Verdict:\n{'interpretation': 'The weekend curfew timing for first-year hostel residents is 10:30 PM.', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': False, 'missing_details': ''}\nPassages:\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.\n\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n**Conflict/ Missing Evidence Note:** The provided A2A verdict indicates that the weekend curfew timing for first-year hostel residents is 10:30 PM. However, there is no direct information in the passages regarding this specific timing. The passage only mentions the general curfew timing for first-year residents (10:30 PM on weekends) and senior residents (11:00 PM with biometric sign-in). Therefore, the rule for first-year residents is not explicitly stated in the provided passages, and it is unclear if there is a specific curfew timing for them. **Staff Review Required:** The rule for first-year hostel residents regarding weekend curfew timing is not explicitly stated in the provided passages, and it is unclear if there is a specific curfew timing for them. Staff review is required to clarify this rule."
+    },
+    "updated_at": "2026-12-03T19:40:07.334770+00:00"
+  },
+  "TKT-81A07B": {
+    "ticket_id": "TKT-81A07B",
+    "status": "rejected",
+    "state": {
+      "ticket_id": "TKT-81A07B",
+      "student_email": "student.demo@campus.edu",
+      "question": "\"What is the late exam fee penalty and can I get a waiver for bank gateway delay?\"",
+      "passages": [
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 2: Late Fee Conflict Note",
+          "content": "[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.",
+          "distance": 0.5629
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 1: Merit-Cum-Means Scholarship",
+          "content": "[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.",
+          "distance": 0.7799
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.8373
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.863
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the specified criteria as the provided passages do not contain information about late exam fees or bank gateway delay. The passages only cover topics such as scholarship letters, merit-cum-means scholarship, hostel curfew, and lab access.\n\nHowever, I can suggest that you contact the Finance Office or the relevant authorities for information on late exam fees and the process for requesting a waiver. They would be able to provide you with the most up-to-date and accurate information.\n\nIf you have any further questions or concerns, please don't hesitate to ask, and I'll do my best to assist you.",
+      "specialist_verdict": {
+        "interpretation": "Late exam fee penalty: 10% of the total fee per day, with a maximum of 50% of the total fee.",
+        "has_conflict": true,
+        "conflict_details": "Conflict between fee_circular_2024.md (INR 250 / 7 days / bank gateway waiver) and fee_circular_2026.md (INR 500 / 5 days / scholarship-only waiver).",
+        "missing_evidence": false,
+        "missing_details": ""
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the specified criteria as the provided passages do not contain information about late exam fees or bank gateway delay. The passages only cover topics such as scholarship letters, merit-cum-means scholarship, hostel curfew, and lab access.\n\nHowever, I can suggest that you contact the Finance Office or the relevant authorities for information on late exam fees and the process for requesting a waiver. They would be able to provide you with the most up-to-date and accurate information.\n\nA2A Verdict:\n{'interpretation': 'Late exam fee penalty: 10% of the total fee per day, with a maximum of 50% of the total fee.', 'has_conflict': True, 'conflict_details': 'Conflict between fee_circular_2024.md (INR 250 / 7 days / bank gateway waiver) and fee_circular_2026.md (INR 500 / 5 days / scholarship-only waiver).', 'missing_evidence': False, 'missing_details': ''}\nPassages:\n[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.\n\n[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+      "needs_human_approval": false,
+      "escalation_reason": "Circular Conflict: Conflict between fee_circular_2024.md (INR 250 / 7 days / bank gateway waiver) and fee_circular_2026.md (INR 500 / 5 days / scholarship-only waiver).",
+      "human_decision": "reject",
+      "staff_notes": "",
+      "final_answer": "Your enquiry was rejected/escalated by Academic Administration for manual follow-up. Staff Note: Requires manual policy clarification."
+    },
+    "updated_at": "2026-12-03T19:40:56.197048+00:00"
   }
 }
