@@ -74,7 +74,10 @@ class DocumentUploadRequest(BaseModel):
 
 @app.get("/")
 def serve_ui():
-    return FileResponse(FRONTEND_PATH)
+    return FileResponse(
+        FRONTEND_PATH,
+        headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"},
+    )
 
 
 @app.get("/api/docs")
