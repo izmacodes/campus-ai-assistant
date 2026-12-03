@@ -1404,5 +1404,55 @@
       "final_answer": "Your enquiry was rejected/escalated by Academic Administration for manual follow-up. Staff Note: Requires manual policy clarification."
     },
     "updated_at": "2026-12-03T19:45:31.673315+00:00"
+  },
+  "TKT-30B95D": {
+    "ticket_id": "TKT-30B95D",
+    "status": "rejected",
+    "state": {
+      "ticket_id": "TKT-30B95D",
+      "student_email": "student.demo@campus.edu",
+      "question": "What is the late exam fee penalty and can I get a waiver for bank gateway delay?",
+      "passages": [
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 2: Late Fee Conflict Note",
+          "content": "[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.",
+          "distance": 0.6027
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 1: Merit-Cum-Means Scholarship",
+          "content": "[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.",
+          "distance": 0.8395
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.872
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.902
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the specified criteria as the provided passages do not contain information about late exam fees or bank gateway delay. The passages only cover topics such as scholarship letters, merit-cum-means scholarship, hostel curfew, lab access, and computing policies.\n\nIf you could provide more context or clarify the specific policy or rule related to late exam fees or bank gateway delay, I would be happy to try and assist you further.",
+      "specialist_verdict": {
+        "interpretation": "Late exam fee penalty: INR 500 per day or 10% of the total tuition fee, whichever is higher.",
+        "has_conflict": true,
+        "conflict_details": "Conflict between fee_circular_2024.md (INR 250 / 7 days / bank gateway waiver) and fee_circular_2026.md (INR 500 / 5 days / scholarship-only waiver).",
+        "missing_evidence": false,
+        "missing_details": ""
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the specified criteria as the provided passages do not contain information about late exam fees or bank gateway delay. The passages only cover topics such as scholarship letters, merit-cum-means scholarship, hostel curfew, lab access, and computing policies.\n\nHowever, I can provide more context or clarify the specific policy or rule related to late exam fees or bank gateway delay. If you could provide more information or context about the specific policy or rule you are looking for, I would be happy to try and assist you further.\n\nA2A Verdict:\n{'interpretation': 'Late exam fee penalty: INR 500 per day or 10% of the total tuition fee, whichever is higher.', 'has_conflict': True, 'conflict_details': 'Conflict between fee_circular_2024.md (INR 250 / 7 days / bank gateway waiver) and fee_circular_2026.md (INR 500 / 5 days / scholarship-only waiver).', 'missing_evidence': False, 'missing_details': ''}\nPassages:\n[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.\n\n[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+      "needs_human_approval": false,
+      "escalation_reason": "Circular Conflict: Conflict between fee_circular_2024.md (INR 250 / 7 days / bank gateway waiver) and fee_circular_2026.md (INR 500 / 5 days / scholarship-only waiver).",
+      "human_decision": "reject",
+      "staff_notes": "",
+      "final_answer": "Your enquiry was rejected/escalated by Academic Administration for manual follow-up. Staff Note: Requires manual policy clarification."
+    },
+    "updated_at": "2026-12-03T19:54:34.539162+00:00"
   }
 }
