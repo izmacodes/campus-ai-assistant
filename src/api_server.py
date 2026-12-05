@@ -52,17 +52,23 @@ async def lifespan(app: FastAPI):
 def _clean_email_answer(text: str) -> str:
     if not text:
         return ""
+    s = str(text)
     for marker in (
         "\n\nA2A Verdict:", "\nA2A Verdict:",
         "\n\nPassages:", "\nPassages:",
         "\n\nMissing Evidence:", "\nMissing Evidence:",
+        "\n---\nThis email was sent automatically with n8n",
+        "---\nThis email was sent automatically with n8n",
+        "This email was sent automatically with n8n",
     ):
-        if marker in text:
-            head = text.split(marker, 1)[0].strip()
-            if head:
-                text = head
-    return text.strip()
-
+        if marker in s:
+            s = s.split(marker, 1)[0]
+    s = re.sub(r"\[[^\]]*\.md\s*\|[^\]]*\]\s*", "", s)
+    lines = [ln.strip() for ln in s.splitlines() if ln.strip()]
+    concise = " ".join(lines).strip()
+    if len(concise) > 260:
+        concise = concise[:257].rsplit(" ", 1)[0].strip() + "..."
+    return concise
 
 
 def _dispatch_ticket_email(rec: dict, fallback_email: str = "", fallback_question: str = "", fallback_answer: str = "", stage_override: str = "") -> None:
@@ -77,13 +83,16 @@ def _dispatch_ticket_email(rec: dict, fallback_email: str = "", fallback_questio
         stage_val = "Escalated to Staff Review"
     else:
         stage_val = "Enquiry Submitted"
-    raw_ans = (
-        fallback_answer
-        or st.get("reviewed_answer")
-        or st.get("final_answer")
-        or rec.get("answer")
-        or ("Queued for staff verification." if status_val == "awaiting_human_approval" else "")
-    )
+    if status_val == "awaiting_human_approval":
+        raw_ans = _clean_email_answer(fallback_answer) or "No matching policy details were found in the campus documents, so your enquiry has been forwarded to staff for review and approval."
+    else:
+        raw_ans = _clean_email_answer(
+            fallback_answer
+            or st.get("reviewed_answer")
+            or st.get("final_answer")
+            or rec.get("answer")
+            or ""
+        )
     print(f"[api_server] Triggering email for {t_id} | stage={stage_val} | status={status_val} | to={to_addr}")
     send_ticket_email(
         to_email=to_addr,
@@ -93,6 +102,7 @@ def _dispatch_ticket_email(rec: dict, fallback_email: str = "", fallback_questio
         answer=raw_ans,
         status=status_val,
     )
+
 
 app = FastAPI(title="Campus Helpdesk Multi-Agent Orchestrator", lifespan=lifespan)
 app.add_middleware(
