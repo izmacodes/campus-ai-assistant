@@ -1,3 +1,4 @@
+from src.notifier import send_ticket_email
 import json
 import os
 import re
@@ -136,6 +137,18 @@ def create_enquiry(req: EnquiryRequest):
     out = start_enquiry(question=req.question, student_email=req.student_email)
     out["updated_at"] = datetime.now(timezone.utc).isoformat()
     TICKETS[out["ticket_id"]] = out
+    try:
+        _st = out.get("state") if isinstance(out.get("state"), dict) else {}
+        send_ticket_email(
+            to_email=_st.get("student_email") or out.get("student_email") or req.student_email,
+            ticket_id=out.get("ticket_id", "TICKET"),
+            stage="Enquiry Submitted" if not _st.get("needs_human_approval") else "Escalated to Staff Review",
+            question=_st.get("question") or req.question,
+            answer=_st.get("final_answer") or _st.get("reviewed_answer") or "Queued for staff verification.",
+            status=out.get("status", "completed"),
+        )
+    except Exception:
+        pass
     save_tickets()
     return out
 
@@ -153,6 +166,20 @@ def approve_ticket(ticket_id: str, req: ApprovalRequest):
     out["updated_at"] = datetime.now(timezone.utc).isoformat()
     TICKETS[ticket_id] = out
     save_tickets()
+    try:
+        _rec = TICKETS.get(ticket_id, {})
+        _st = _rec.get("state") if isinstance(_rec.get("state"), dict) else {}
+        _status = _rec.get("status") or req.decision
+        send_ticket_email(
+            to_email=_st.get("student_email") or _rec.get("student_email") or "afeefaizma@gmail.com",
+            ticket_id=ticket_id,
+            stage=f"Staff Decision: {_status.upper()}",
+            question=_st.get("question") or _rec.get("question") or "",
+            answer=_st.get("final_answer") or req.edited_answer or req.staff_notes or "",
+            status=_status,
+        )
+    except Exception:
+        pass
     return out
 
 
