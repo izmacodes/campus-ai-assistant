@@ -35,4 +35,6 @@ for name, url in [
         except Exception:
             time.sleep(1)
 PY
-echo "All services running -> Open http://127.0.0.1:8000"
+
+echo "Opening http://127.0.0.1:8000"
+open "http://127.0.0.1:8000" 2>/dev/null || true
