@@ -1,3 +1,4 @@
+import threading
 from src.notifier import send_ticket_email
 import json
 import os
@@ -174,14 +175,14 @@ def create_enquiry(req: EnquiryRequest):
     TICKETS[out["ticket_id"]] = out
     try:
         _st = out.get("state") if isinstance(out.get("state"), dict) else {}
-        send_ticket_email(
+        threading.Thread(target=send_ticket_email, kwargs=dict(
             to_email=_st.get("student_email") or out.get("student_email") or req.student_email,
             ticket_id=out.get("ticket_id", "TICKET"),
             stage="Enquiry Submitted" if not _st.get("needs_human_approval") else "Escalated to Staff Review",
             question=_st.get("question") or req.question,
             answer=_clean_email_answer(_st.get("final_answer")) or _st.get("reviewed_answer") or "Queued for staff verification.",
             status=out.get("status", "completed"),
-        )
+        ), daemon=True).start()
     except Exception:
         pass
     save_tickets()
@@ -209,14 +210,14 @@ def approve_ticket(ticket_id: str, req: ApprovalRequest):
         _rec = TICKETS.get(ticket_id, {})
         _st = _rec.get("state") if isinstance(_rec.get("state"), dict) else {}
         _status = _rec.get("status") or req.decision
-        send_ticket_email(
+        threading.Thread(target=send_ticket_email, kwargs=dict(
             to_email=_st.get("student_email") or _rec.get("student_email") or "izzspamzfrr@gmail.com",
             ticket_id=ticket_id,
             stage=f"Staff Decision: {_status.upper()}",
             question=_st.get("question") or _rec.get("question") or "",
             answer=_clean_email_answer(_st.get("final_answer")) or req.edited_answer or req.staff_notes or "",
             status=_status,
-        )
+        ), daemon=True).start()
     except Exception:
         pass
     return out

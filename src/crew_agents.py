@@ -5,6 +5,8 @@ crew_llm = LLM(
     model=f"ollama/{OLLAMA_MODEL}",
     base_url=OLLAMA_BASE_URL,
     temperature=0,
+    max_tokens=220,
+    keep_alive="15m",
 )
 
 
@@ -12,16 +14,17 @@ def run_enquiry_draft(question: str, passages_text: str) -> str:
     enquiry_agent = Agent(
         role="Campus Helpdesk Enquiry Agent",
         goal="Draft a concise, citation-backed answer strictly from retrieved campus policy passages.",
-        backstory="You answer student policy queries using only retrieved sections with [filename, Section X] citations.",
+        backstory="You answer student policy queries concisely using only retrieved sections with [filename, Section X] citations.",
         llm=crew_llm,
         verbose=False,
         max_iter=1,
+        allow_delegation=False,
     )
 
     draft_task = Task(
         description=(
             f"Question: {question}\n\nPassages:\n{passages_text}\n\n"
-            "Write a short, accurate answer using ONLY the passages above. "
+            "Write a direct 2-3 bullet answer using ONLY the passages above. "
             "Cite inline as [filename, Section X]. Never guess missing rules."
         ),
         expected_output="Concise response with inline [Source, Section] citations.",
@@ -33,24 +36,30 @@ def run_enquiry_draft(question: str, passages_text: str) -> str:
 
 
 def run_response_review(question: str, draft_answer: str, passages_text: str, specialist_verdict: dict) -> str:
+    has_conflict = bool(specialist_verdict.get("has_conflict"))
+    missing_evidence = bool(specialist_verdict.get("missing_evidence"))
+    if not has_conflict and not missing_evidence:
+        return draft_answer
+
     reviewer_agent = Agent(
         role="Campus Policy Response Reviewer",
-        goal="Verify citations and highlight A2A conflicts or missing evidence clearly.",
-        backstory="You verify source grounding and flag circular conflicts or missing policy rules for staff review.",
+        goal="Highlight A2A conflicts or missing evidence concisely for staff review.",
+        backstory="You flag circular conflicts or missing policy rules concisely with [Source, Section] citations.",
         llm=crew_llm,
         verbose=False,
         max_iter=1,
+        allow_delegation=False,
     )
 
     review_task = Task(
         description=(
             f"Question: {question}\nDraft: {draft_answer}\n"
             f"A2A Verdict: {specialist_verdict}\nPassages:\n{passages_text}\n\n"
-            "Return a clear, well-structured response keeping [Source, Section] citations. "
+            "Return a concise 2-3 sentence response keeping [Source, Section] citations. "
             "If has_conflict is true, state both conflicting rules and note staff approval is required. "
             "If missing_evidence is true, state that the rule is not in the documents and needs staff review."
         ),
-        expected_output="Reviewed response with citations and conflict/missing-evidence notes.",
+        expected_output="Concise reviewed response with citations and conflict/missing-evidence notes.",
         agent=reviewer_agent,
     )
 

@@ -281,8 +281,8 @@
               <p class="sub" id="out-reason" style="margin-bottom:0.4rem;"></p>
               <div class="prose" id="out-answer"></div>
               <div style="margin-top:0.85rem;">
-                <div class="eyebrow">Retrieved Source & Section Citations (Click to expand)</div>
-                <div id="out-cites"></div>
+                <div id="cites-toggle" class="eyebrow" role="button" tabindex="0" aria-expanded="false" onclick="toggleCitations()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCitations();}" style="cursor:pointer; user-select:none; display:inline-flex; align-items:center; gap:0.35rem;"><span id="cites-arrow">&#9656;</span><span>Retrieved Source &amp; Section Citations (Click to expand)</span></div>
+                <div id="out-cites" class="hidden" style="margin-top:0.5rem;"></div>
               </div>
             </div>
           </div>
@@ -672,6 +672,17 @@ Students taking full-time internships during semester weeks must submit an offer
 
     loadExampleTemplate();
     renderPortal();
-  </script>
+  
+function toggleCitations() {
+  const box = document.getElementById("out-cites");
+  const btn = document.getElementById("cites-toggle");
+  const arrow = document.getElementById("cites-arrow");
+  if (!box) return;
+  const willExpand = box.classList.contains("hidden");
+  box.classList.toggle("hidden", !willExpand);
+  if (btn) btn.setAttribute("aria-expanded", String(willExpand));
+  if (arrow) arrow.innerHTML = willExpand ? "&#9662;" : "&#9656;";
+}
+</script>
 </body>
 </html>
