@@ -212,7 +212,7 @@ def approve_ticket(ticket_id: str, req: ApprovalRequest):
     out["updated_at"] = datetime.now(timezone.utc).isoformat()
     TICKETS[ticket_id] = out
     save_tickets()
-    _dispatch_ticket_email(out, fallback_answer=(getattr(req, 'edited_answer', '') or getattr(req, 'staff_notes', '') or ''), stage_override=f\"Staff Decision: {(out.get('status') or getattr(req, 'decision', '') or 'UPDATED').upper()}\")
+    _dispatch_ticket_email(out, fallback_answer=(getattr(req, 'edited_answer', '') or getattr(req, 'staff_notes', '') or ''), stage_override=f"Staff Decision: {(out.get('status') or getattr(req, 'decision', '') or 'UPDATED').upper()}")
     return out
 
 
