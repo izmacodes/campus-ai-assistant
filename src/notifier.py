@@ -34,6 +34,20 @@ def _log_local_email(student_email: str, ticket_id: str, stage: str, question: s
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
+def _clean_response_text(text: str) -> str:
+    if not text:
+        return ""
+    out = str(text)
+    for marker in (
+        "\n---\nThis email was sent automatically with n8n",
+        "---\nThis email was sent automatically with n8n",
+        "This email was sent automatically with n8n",
+    ):
+        if marker in out:
+            out = out.split(marker, 1)[0]
+    return out.strip()
+
+
 def send_ticket_email(
     to_email: str,
     ticket_id: str,
@@ -44,7 +58,7 @@ def send_ticket_email(
 ) -> bool:
     _load_env()
     clean_q = (question or "").replace(" [via-n8n]", "").strip()
-    clean_a = (answer or "").strip()
+    clean_a = _clean_response_text(answer or "")
     recipient = (to_email or "izzspamzfrr@gmail.com").strip() or "izzspamzfrr@gmail.com"
     _log_local_email(recipient, ticket_id, stage, clean_q, clean_a, status)
 
