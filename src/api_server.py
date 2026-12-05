@@ -52,24 +52,16 @@ async def lifespan(app: FastAPI):
 def _clean_email_answer(text: str) -> str:
     if not text:
         return ""
-    staff_suffix = ""
-    if "Verified & Approved" in text:
-        pos = text.rfind("\n\n")
-        if pos != -1 and "Verified & Approved" in text[pos:]:
-            text, staff_suffix = text[:pos], text[pos:]
     for marker in (
         "\n\nA2A Verdict:", "\nA2A Verdict:",
         "\n\nPassages:", "\nPassages:",
-        "\n\nSource:", "\nSource:",
         "\n\nMissing Evidence:", "\nMissing Evidence:",
-        "\n\nNote:", "\nNote:",
-        "**A2A Verdict:**", "**Passages:**", "**Note:**",
     ):
         if marker in text:
             head = text.split(marker, 1)[0].strip()
             if head:
                 text = head
-    return (text.strip() + staff_suffix).strip()
+    return text.strip()
 
 
 app = FastAPI(title="Campus Helpdesk Multi-Agent Orchestrator", lifespan=lifespan)
