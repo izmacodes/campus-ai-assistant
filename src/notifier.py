@@ -34,21 +34,6 @@ def _log_local_email(student_email: str, ticket_id: str, stage: str, question: s
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
-def _clean_email_answer(text: str) -> str:
-    if not text:
-        return ""
-    for marker in (
-        "\n\nA2A Verdict:", "\nA2A Verdict:",
-        "\n\nPassages:", "\nPassages:",
-        "\n\nMissing Evidence:", "\nMissing Evidence:",
-    ):
-        if marker in text:
-            head = text.split(marker, 1)[0].strip()
-            if head:
-                text = head
-    return text.strip()
-
-
 def send_ticket_email(
     to_email: str,
     ticket_id: str,
@@ -59,7 +44,7 @@ def send_ticket_email(
 ) -> bool:
     _load_env()
     clean_q = (question or "").replace(" [via-n8n]", "").strip()
-    clean_a = _clean_email_answer(answer)
+    clean_a = (answer or "").strip()
     recipient = (to_email or "izzspamzfrr@gmail.com").strip() or "izzspamzfrr@gmail.com"
     _log_local_email(recipient, ticket_id, stage, clean_q, clean_a, status)
 
@@ -90,11 +75,11 @@ def send_ticket_email(
     try:
         with request.urlopen(req, timeout=15) as resp:
             ok = 200 <= resp.status < 300
-            print(f"[n8n notifier] Sent {ticket_id} | stage={stage} | to={recipient} -> HTTP {resp.status}")
+            print(f"[n8n notifier] {ticket_id} | stage={stage} | to={recipient} -> HTTP {resp.status}")
             return ok
     except error.URLError as exc:
-        print(f"[n8n notifier] Failed reaching {webhook_url} for {ticket_id}: {exc}")
+        print(f"[n8n notifier] Webhook unreachable ({webhook_url}) for {ticket_id}: {exc}")
         return False
     except Exception as exc:
-        print(f"[n8n notifier] Unexpected error for {ticket_id}: {exc}")
+        print(f"[n8n notifier] Error for {ticket_id}: {exc}")
         return False
