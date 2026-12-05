@@ -58,25 +58,25 @@ def _clean_email_answer(text: str) -> str:
     if not text:
         return ""
     staff_suffix = ""
-    tag = chr(10) + chr(10) + chr(8212) + " Verified & Approved"
+    tag = nl + nl + "- Verified & Approved"
     if tag in text:
         text, tail = text.split(tag, 1)
         staff_suffix = tag + tail
-    for marker in (
-        chr(10) + chr(10) + "A2A Verdict:",
-        chr(10) + "A2A Verdict:",
-        chr(10) + chr(10) + "Passages:",
-        chr(10) + "Passages:",
-        chr(10) + chr(10) + "Note:",
-        chr(10) + "Note:",
+    markers = (
+        nl + nl + "A2A Verdict:",
+        nl + "A2A Verdict:",
+        nl + nl + "Passages:",
+        nl + "Passages:",
+        nl + nl + "Note:",
+        nl + "Note:",
         "**A2A Verdict:**",
         "**Passages:**",
         "**Note:**",
-    ):
+    )
+    for marker in markers:
         if marker in text:
             text = text.split(marker, 1)[0]
     return (text.strip() + staff_suffix).strip()
-
 
 def send_ticket_email(
     to_email: str,
