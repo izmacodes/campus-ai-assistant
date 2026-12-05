@@ -60,17 +60,17 @@ def _clean_email_answer(text: str) -> str:
     staff_suffix = ""
     tag = "Verified & Approved"
     if tag in text:
-        idx = text.rfind(nl + nl)
+        idx = text.rfind(chr(10) + chr(10))
         if idx != -1 and tag in text[idx:]:
             text, tail = text[:idx], text[idx:]
             staff_suffix = tail
     markers = (
-        nl + nl + "A2A Verdict:",
-        nl + "A2A Verdict:",
-        nl + nl + "Passages:",
-        nl + "Passages:",
-        nl + nl + "Note:",
-        nl + "Note:",
+        chr(10) + chr(10) + "A2A Verdict:",
+        chr(10) + "A2A Verdict:",
+        chr(10) + chr(10) + "Passages:",
+        chr(10) + "Passages:",
+        chr(10) + chr(10) + "Note:",
+        chr(10) + "Note:",
         "**A2A Verdict:**",
         "**Passages:**",
         "**Note:**",
@@ -79,6 +79,7 @@ def _clean_email_answer(text: str) -> str:
         if marker in text:
             text = text.split(marker, 1)[0]
     return (text.strip() + staff_suffix).strip()
+
 
 def send_ticket_email(
     to_email: str,
