@@ -17,6 +17,20 @@ def _load_env() -> None:
         os.environ.setdefault(key.strip(), val.strip().strip('"').strip("'"))
 
 
+def _clean_response_text(text: str) -> str:
+    if not text:
+        return ""
+    out = str(text)
+    for marker in (
+        "\n---\nThis email was sent automatically with n8n",
+        "---\nThis email was sent automatically with n8n",
+        "This email was sent automatically with n8n",
+    ):
+        if marker in out:
+            out = out.split(marker, 1)[0]
+    return out.strip()
+
+
 def _log_local_email(student_email: str, ticket_id: str, stage: str, question: str, answer: str, status: str) -> None:
     out = Path("data/sent_emails.jsonl")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -32,20 +46,6 @@ def _log_local_email(student_email: str, ticket_id: str, stage: str, question: s
     }
     with out.open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
-
-
-def _clean_response_text(text: str) -> str:
-    if not text:
-        return ""
-    out = str(text)
-    for marker in (
-        "\n---\nThis email was sent automatically with n8n",
-        "---\nThis email was sent automatically with n8n",
-        "This email was sent automatically with n8n",
-    ):
-        if marker in out:
-            out = out.split(marker, 1)[0]
-    return out.strip()
 
 
 def send_ticket_email(
