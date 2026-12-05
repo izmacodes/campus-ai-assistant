@@ -41,23 +41,18 @@ def _clean_email_answer(text: str) -> str:
         pos = text.rfind("\n\n")
         if pos != -1 and "Verified & Approved" in text[pos:]:
             text, staff_suffix = text[:pos], text[pos:]
-    if "Response:" in text:
-        text = text.split("Response:", 1)[1].strip()
-    elif "Draft:" in text:
-        text = text.split("Draft:", 1)[1].strip()
     for marker in (
-        "\n\nA2A Verdict:", "\nA2A Verdict:", "A2A Verdict:",
-        "\n\nPassages:", "\nPassages:", "Passages:",
+        "\n\nA2A Verdict:", "\nA2A Verdict:",
+        "\n\nPassages:", "\nPassages:",
         "\n\nSource:", "\nSource:",
         "\n\nMissing Evidence:", "\nMissing Evidence:",
-        "\n\nHowever, upon reviewing",
-        "\n\nHowever, it is worth noting",
-        "\n\nStaff approval is",
         "\n\nNote:", "\nNote:",
         "**A2A Verdict:**", "**Passages:**", "**Note:**",
     ):
         if marker in text:
-            text = text.split(marker, 1)[0]
+            head = text.split(marker, 1)[0].strip()
+            if head:
+                text = head
     return (text.strip() + staff_suffix).strip()
 
 

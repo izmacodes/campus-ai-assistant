@@ -57,23 +57,18 @@ def _clean_email_answer(text: str) -> str:
         pos = text.rfind("\n\n")
         if pos != -1 and "Verified & Approved" in text[pos:]:
             text, staff_suffix = text[:pos], text[pos:]
-    if "Response:" in text:
-        text = text.split("Response:", 1)[1].strip()
-    elif "Draft:" in text:
-        text = text.split("Draft:", 1)[1].strip()
     for marker in (
-        "\n\nA2A Verdict:", "\nA2A Verdict:", "A2A Verdict:",
-        "\n\nPassages:", "\nPassages:", "Passages:",
+        "\n\nA2A Verdict:", "\nA2A Verdict:",
+        "\n\nPassages:", "\nPassages:",
         "\n\nSource:", "\nSource:",
         "\n\nMissing Evidence:", "\nMissing Evidence:",
-        "\n\nHowever, upon reviewing",
-        "\n\nHowever, it is worth noting",
-        "\n\nStaff approval is",
         "\n\nNote:", "\nNote:",
         "**A2A Verdict:**", "**Passages:**", "**Note:**",
     ):
         if marker in text:
-            text = text.split(marker, 1)[0]
+            head = text.split(marker, 1)[0].strip()
+            if head:
+                text = head
     return (text.strip() + staff_suffix).strip()
 
 
@@ -175,14 +170,14 @@ def create_enquiry(req: EnquiryRequest):
     TICKETS[out["ticket_id"]] = out
     try:
         _st = out.get("state") if isinstance(out.get("state"), dict) else {}
-        threading.Thread(target=send_ticket_email, kwargs=dict(
+        send_ticket_email(
             to_email=_st.get("student_email") or out.get("student_email") or req.student_email,
             ticket_id=out.get("ticket_id", "TICKET"),
             stage="Enquiry Submitted" if not _st.get("needs_human_approval") else "Escalated to Staff Review",
             question=_st.get("question") or req.question,
             answer=_clean_email_answer(_st.get("final_answer")) or _st.get("reviewed_answer") or "Queued for staff verification.",
             status=out.get("status", "completed"),
-        ), daemon=True).start()
+        )
     except Exception:
         pass
     save_tickets()
@@ -210,14 +205,14 @@ def approve_ticket(ticket_id: str, req: ApprovalRequest):
         _rec = TICKETS.get(ticket_id, {})
         _st = _rec.get("state") if isinstance(_rec.get("state"), dict) else {}
         _status = _rec.get("status") or req.decision
-        threading.Thread(target=send_ticket_email, kwargs=dict(
+        send_ticket_email(
             to_email=_st.get("student_email") or _rec.get("student_email") or "izzspamzfrr@gmail.com",
             ticket_id=ticket_id,
             stage=f"Staff Decision: {_status.upper()}",
             question=_st.get("question") or _rec.get("question") or "",
             answer=_clean_email_answer(_st.get("final_answer")) or req.edited_answer or req.staff_notes or "",
             status=_status,
-        ), daemon=True).start()
+        )
     except Exception:
         pass
     return out
