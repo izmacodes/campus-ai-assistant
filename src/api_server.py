@@ -52,10 +52,25 @@ def _clean_email_answer(text: str) -> str:
     if not text:
         return ""
     staff_suffix = ""
-    if "\n\n— Verified & Approved" in text:
-        text, tail = text.split("\n\n— Verified & Approved", 1)
-        staff_suffix = "\n\n— Verified & Approved" + tail
-    for marker in ("\n\nA2A Verdict:", "\nA2A Verdict:", "\n\nPassages:", "\nPassages:", "\n\nNote:", "\nNote:"):
+    if "
+
+— Verified & Approved" in text:
+        text, tail = text.split("
+
+— Verified & Approved", 1)
+        staff_suffix = "
+
+— Verified & Approved" + tail
+    for marker in ("
+
+A2A Verdict:", "
+A2A Verdict:", "
+
+Passages:", "
+Passages:", "
+
+Note:", "
+Note:", "**A2A Verdict:**", "**Passages:**", "**Note:**"):
         if marker in text:
             text = text.split(marker, 1)[0]
     return (text.strip() + staff_suffix).strip()
