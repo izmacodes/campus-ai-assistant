@@ -56,21 +56,19 @@ Note:", "**A2A Verdict:**", "**Passages:**", "**Note:**"):
 
 def _clean_email_answer(text: str) -> str:
     if not text:
-        return ""
-    staff_suffix = ""
-    if "\n\n— Verified & Approved" in text:
-        text, tail = text.split("\n\n— Verified & Approved", 1)
-        staff_suffix = "\n\n— Verified & Approved" + tail
+        return ''
+    staff_suffix = ''
+    tag = chr(10) * 2 + '— Verified & Approved'
+    if tag in text:
+        text, tail = text.split(tag, 1)
+        staff_suffix = tag + tail
     for marker in (
-        "\n\nA2A Verdict:",
-        "\nA2A Verdict:",
-        "\n\nPassages:",
-        "\nPassages:",
-        "\n\nNote:",
-        "\nNote:",
-        "**A2A Verdict:**",
-        "**Passages:**",
-        "**Note:**",
+        chr(10) + 'A2A Verdict:',
+        chr(10) + 'Passages:',
+        chr(10) + 'Note:',
+        '**A2A Verdict:**',
+        '**Passages:**',
+        '**Note:**',
     ):
         if marker in text:
             text = text.split(marker, 1)[0]
