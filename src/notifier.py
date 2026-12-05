@@ -33,27 +33,6 @@ def _log_local_email(student_email: str, ticket_id: str, stage: str, question: s
     with out.open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
-— Verified & Approved" in text:
-        text, tail = text.split("
-
-— Verified & Approved", 1)
-        staff_suffix = "
-
-— Verified & Approved" + tail
-    for marker in ("
-
-A2A Verdict:", "
-A2A Verdict:", "
-
-Passages:", "
-Passages:", "
-
-Note:", "
-Note:", "**A2A Verdict:**", "**Passages:**", "**Note:**"):
-        if marker in text:
-            text = text.split(marker, 1)[0]
-    return (text.strip() + staff_suffix).strip()
-
 def _clean_email_answer(text: str) -> str:
     if not text:
         return ""
@@ -106,7 +85,7 @@ def send_ticket_email(
         "ticket_id": ticket_id,
         "stage": stage,
         "status": status,
-        "answer":_clean_email_answer( _clean_email_answer(answer)),
+        "answer":_clean_email_answer(answer),
     }
 
     req = request.Request(
