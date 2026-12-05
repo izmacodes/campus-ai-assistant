@@ -1,43 +1,115 @@
-import threading
-from src.notifier import send_ticket_email
 import json
 import os
 import re
-from datetime import datetime, timezone
 from contextlib import asynccontextmanager
-from typing import Dict
+from datetime import datetime, timezone
+from typing import Dict, Optional
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
-from src.config import TICKETS_LOG_PATH, DOCS_DIR
-from src.rag_store import index_documents, get_chroma_collection
-from src.graph_workflow import start_enquiry, resume_enquiry
+
+from src.config import DOCS_DIR, TICKETS_LOG_PATH
+from src.graph_workflow import resume_enquiry, start_enquiry
+from src.notifier import (
+    ESCALATION_STUDENT_MSG,
+    format_student_decision,
+    send_ticket_email,
+    strip_raw_chunks_and_footers,
+)
+from src.rag_store import get_chroma_collection, index_documents, is_meaningful_query
 
 TICKETS: Dict[str, dict] = {}
 FRONTEND_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend", "index.html")
 
 
+class DocumentUploadRequest(BaseModel):
+    filename: Optional[str] = "custom_campus_policy.md"
+    content: str
+
+
+class EnquiryRequest(BaseModel):
+    question: str
+    student_email: Optional[str] = "izzspamzfrr@gmail.com"
+
+
+class ApprovalRequest(BaseModel):
+    decision: str
+    edited_answer: Optional[str] = ""
+    staff_notes: Optional[str] = ""
+
+
 def safe_filename(name: str) -> str:
-    base = os.path.basename(name.strip())
+    base = os.path.basename((name or "").strip())
     base = re.sub(r"[^A-Za-z0-9._-]", "_", base)
     if not base.endswith((".md", ".txt")):
         base = f"{base}.md"
     return base
 
 
+def _normalize_ticket_record(rec: dict) -> dict:
+    st = dict(rec.get("state") or {}) if isinstance(rec.get("state"), dict) else {}
+    status_val = (rec.get("status") or st.get("status") or "completed").strip()
+    question_val = (st.get("question") or rec.get("question") or "").replace(" [via-n8n]", "").strip()
+
+    raw_staff_note = (
+        rec.get("audit_staff_note")
+        if rec.get("audit_staff_note") is not None
+        else (st.get("staff_notes") or rec.get("staff_notes") or "")
+    )
+    decision_val = (st.get("human_decision") or rec.get("decision") or "").strip().lower()
+
+    meaningful, reason = is_meaningful_query(question_val)
+    if not meaningful and status_val not in ("approved", "rejected"):
+        student_ans = reason
+        status_val = "clarification_needed"
+        st["needs_human_approval"] = False
+        st["passages"] = []
+    elif status_val == "awaiting_human_approval":
+        student_ans = ESCALATION_STUDENT_MSG
+        st["needs_human_approval"] = True
+    elif status_val in ("approved", "rejected"):
+        student_ans = format_student_decision(
+            decision=decision_val or status_val,
+            staff_note=raw_staff_note,
+            edited_answer=st.get("reviewed_answer") or rec.get("answer") or "",
+        )
+        st["needs_human_approval"] = False
+    else:
+        cand = strip_raw_chunks_and_footers(
+            st.get("final_answer") or st.get("reviewed_answer") or rec.get("answer") or ""
+        )
+        student_ans = cand or ESCALATION_STUDENT_MSG
+
+    st["question"] = question_val
+    st["final_answer"] = student_ans
+    rec["question"] = question_val
+    rec["status"] = status_val
+    rec["answer"] = student_ans
+    rec["final_answer"] = student_ans
+    rec["audit_staff_note"] = raw_staff_note
+    rec["state"] = st
+    return rec
+
+
 def load_tickets():
+    TICKETS.clear()
     if os.path.exists(TICKETS_LOG_PATH):
         with open(TICKETS_LOG_PATH, "r", encoding="utf-8") as f:
             data = json.load(f)
             if isinstance(data, dict):
-                TICKETS.update(data)
+                for tid, rec in data.items():
+                    if isinstance(rec, dict):
+                        rec.setdefault("ticket_id", tid)
+                        TICKETS[tid] = _normalize_ticket_record(rec)
 
 
 def save_tickets():
     os.makedirs(os.path.dirname(TICKETS_LOG_PATH), exist_ok=True)
+    normalized = {tid: _normalize_ticket_record(dict(rec)) for tid, rec in TICKETS.items()}
     with open(TICKETS_LOG_PATH, "w", encoding="utf-8") as f:
-        json.dump(TICKETS, f, indent=2)
+        json.dump(normalized, f, indent=2, ensure_ascii=False)
 
 
 @asynccontextmanager
@@ -48,51 +120,46 @@ async def lifespan(app: FastAPI):
     save_tickets()
 
 
-
-def _clean_email_answer(text: str) -> str:
-    if not text:
-        return ""
-    s = str(text)
-    for marker in (
-        "\n\nA2A Verdict:", "\nA2A Verdict:",
-        "\n\nPassages:", "\nPassages:",
-        "\n\nMissing Evidence:", "\nMissing Evidence:",
-        "\n---\nThis email was sent automatically with n8n",
-        "---\nThis email was sent automatically with n8n",
-        "This email was sent automatically with n8n",
-    ):
-        if marker in s:
-            s = s.split(marker, 1)[0]
-    s = re.sub(r"\[[^\]]*\.md\s*\|[^\]]*\]\s*", "", s)
-    lines = [ln.strip() for ln in s.splitlines() if ln.strip()]
-    concise = " ".join(lines).strip()
-    if len(concise) > 260:
-        concise = concise[:257].rsplit(" ", 1)[0].strip() + "..."
-    return concise
-
-
-def _dispatch_ticket_email(rec: dict, fallback_email: str = "", fallback_question: str = "", fallback_answer: str = "", stage_override: str = "") -> None:
+def _dispatch_ticket_email(
+    rec: dict,
+    fallback_email: str = "",
+    fallback_question: str = "",
+    fallback_answer: str = "",
+    stage_override: str = "",
+) -> None:
     st = rec.get("state") if isinstance(rec.get("state"), dict) else {}
     to_addr = (st.get("student_email") or rec.get("student_email") or fallback_email or "izzspamzfrr@gmail.com").strip()
-    q_text = (st.get("question") or rec.get("question") or fallback_question or "").strip()
+    q_text = (st.get("question") or rec.get("question") or fallback_question or "").replace(" [via-n8n]", "").strip()
     t_id = (rec.get("ticket_id") or "TICKET").strip()
     status_val = (rec.get("status") or "updated").strip()
+
+    if status_val == "clarification_needed":
+        return
+
     if stage_override:
         stage_val = stage_override
     elif status_val == "awaiting_human_approval" or st.get("needs_human_approval"):
         stage_val = "Escalated to Staff Review"
     else:
         stage_val = "Enquiry Submitted"
+
     if status_val == "awaiting_human_approval":
-        raw_ans = _clean_email_answer(fallback_answer) or "No matching policy details were found in the campus documents, so your enquiry has been forwarded to staff for review and approval."
+        raw_ans = ""
+    elif status_val in ("approved", "rejected"):
+        raw_ans = format_student_decision(
+            decision=status_val,
+            staff_note=rec.get("audit_staff_note") or st.get("staff_notes") or "",
+            edited_answer=fallback_answer or st.get("reviewed_answer") or rec.get("answer") or "",
+        )
     else:
-        raw_ans = _clean_email_answer(
+        raw_ans = strip_raw_chunks_and_footers(
             fallback_answer
-            or st.get("reviewed_answer")
             or st.get("final_answer")
+            or st.get("reviewed_answer")
             or rec.get("answer")
             or ""
         )
+
     print(f"[api_server] Triggering email for {t_id} | stage={stage_val} | status={status_val} | to={to_addr}")
     send_ticket_email(
         to_email=to_addr,
@@ -112,22 +179,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-class EnquiryRequest(BaseModel):
-    student_email: str
-    question: str
-
-
-class ApprovalRequest(BaseModel):
-    decision: str
-    edited_answer: str = ""
-    staff_notes: str = ""
-
-
-class DocumentUploadRequest(BaseModel):
-    filename: str
-    content: str
 
 
 @app.get("/")
@@ -193,39 +244,85 @@ def delete_doc(filename: str):
 def create_enquiry(req: EnquiryRequest):
     if "[via-n8n]" in (req.question or ""):
         raise HTTPException(status_code=400, detail="Ignored n8n webhook echo")
-    out = start_enquiry(question=req.question, student_email=req.student_email)
-    if isinstance(out.get("state"), dict):
-        for _k in ("final_answer", "reviewed_answer"):
-            if out["state"].get(_k):
-                out["state"][_k] = _clean_email_answer(out["state"][_k])
+
+    q_clean = (req.question or "").strip()
+    meaningful, reason = is_meaningful_query(q_clean)
+    if not meaningful:
+        tid = f"TKT-{datetime.now(timezone.utc).strftime('%H%M%S')}"
+        rec = _normalize_ticket_record({
+            "ticket_id": tid,
+            "question": q_clean,
+            "student_email": req.student_email or "izzspamzfrr@gmail.com",
+            "status": "clarification_needed",
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+            "state": {
+                "question": q_clean,
+                "student_email": req.student_email or "izzspamzfrr@gmail.com",
+                "escalation_reason": reason,
+                "final_answer": reason,
+                "reviewed_answer": reason,
+                "passages": [],
+                "needs_human_approval": False,
+            },
+        })
+        TICKETS[tid] = rec
+        save_tickets()
+        return rec
+
+    out = start_enquiry(question=q_clean, student_email=req.student_email or "izzspamzfrr@gmail.com")
     out["updated_at"] = datetime.now(timezone.utc).isoformat()
-    TICKETS[out["ticket_id"]] = out
+    norm_out = _normalize_ticket_record(out)
+    TICKETS[norm_out["ticket_id"]] = norm_out
     save_tickets()
-    _dispatch_ticket_email(out, fallback_email=getattr(req, 'student_email', ''), fallback_question=getattr(req, 'question', ''))
-    return out
+    _dispatch_ticket_email(
+        norm_out,
+        fallback_email=req.student_email or "",
+        fallback_question=q_clean,
+    )
+    return norm_out
 
 
 @app.post("/api/tickets/{ticket_id}/approve")
 def approve_ticket(ticket_id: str, req: ApprovalRequest):
     if ticket_id not in TICKETS:
         raise HTTPException(status_code=404, detail="Ticket not found")
+
+    raw_note = (req.staff_notes or "").strip()
+    norm_decision = (req.decision or "").strip().lower()
+    is_approved = norm_decision in ("approve", "approved")
+    final_status = "approved" if is_approved else "rejected"
+    formatted_student_msg = format_student_decision(
+        decision=final_status,
+        staff_note=raw_note,
+        edited_answer=req.edited_answer or "",
+    )
+
     out = resume_enquiry(
         ticket_id=ticket_id,
-        decision=req.decision,
-        edited_answer=_clean_email_answer(req.edited_answer),
-        staff_notes=req.staff_notes,
+        decision=final_status,
+        edited_answer=formatted_student_msg,
+        staff_notes=raw_note,
     )
-    if isinstance(out.get("state"), dict):
-        for _k in ("final_answer", "reviewed_answer"):
-            if out["state"].get(_k):
-                out["state"][_k] = _clean_email_answer(out["state"][_k])
+    out["status"] = final_status
+    out["audit_staff_note"] = raw_note
     out["updated_at"] = datetime.now(timezone.utc).isoformat()
-    TICKETS[ticket_id] = out
+    if isinstance(out.get("state"), dict):
+        out["state"]["human_decision"] = final_status
+        out["state"]["staff_notes"] = raw_note
+        out["state"]["final_answer"] = formatted_student_msg
+        out["state"]["reviewed_answer"] = formatted_student_msg
+
+    norm_out = _normalize_ticket_record(out)
+    TICKETS[ticket_id] = norm_out
     save_tickets()
-    _dispatch_ticket_email(out, fallback_answer=(getattr(req, 'edited_answer', '') or getattr(req, 'staff_notes', '') or ''), stage_override=f"Staff Decision: {(out.get('status') or getattr(req, 'decision', '') or 'UPDATED').upper()}")
-    return out
+    _dispatch_ticket_email(
+        norm_out,
+        fallback_answer=formatted_student_msg,
+        stage_override=f"Staff Decision: {final_status.upper()}",
+    )
+    return norm_out
 
 
 @app.get("/api/tickets")
 def list_tickets():
-    return list(TICKETS.values())
+    return [_normalize_ticket_record(dict(v)) for v in TICKETS.values()]

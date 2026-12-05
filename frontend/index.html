@@ -610,6 +610,7 @@ Students taking full-time internships during semester weeks must submit an offer
             const st = t.state || {};
             const isPending = t.status === "awaiting_human_approval";
             const statusClass = isPending ? "b-warn" : (t.status === "rejected" ? "b-err" : "b-ok");
+            const auditNote = t.audit_staff_note || st.staff_notes || "";
             const div = document.createElement("div");
             div.className = "q-card";
             div.innerHTML = `
@@ -620,13 +621,16 @@ Students taking full-time internships during semester weeks must submit an offer
               <p style="font-weight:600; margin:0.35rem 0 0.2rem;">${st.question || ""}</p>
               <p class="sub" style="margin-bottom:0.65rem;">${st.escalation_reason || ""}</p>
               ${isPending ? `
-                <textarea id="ed-${t.ticket_id}" rows="3">${st.reviewed_answer || ""}</textarea>
-                <input id="nt-${t.ticket_id}" placeholder="Optional staff decision note..." />
+                <textarea id="ed-${t.ticket_id}" rows="3">${st.final_answer || st.reviewed_answer || ""}</textarea>
+                <input id="nt-${t.ticket_id}" placeholder="Optional staff decision note (stored in audit log)..." />
                 <div style="display:flex; gap:0.6rem;">
                   <button class="btn-go" onclick="decide('${t.ticket_id}', 'approved')">Approve & Finalize</button>
-                  <button class="btn-danger" style="margin-top:0.85rem;" onclick="decide('${t.ticket_id}', 'rejected')">Reject & Escalate</button>
+                  <button class="btn-danger" style="margin-top:0.85rem;" onclick="decide('${t.ticket_id}', 'rejected')">Reject Ticket</button>
                 </div>
-              ` : `<div class="prose" style="margin:0;">${st.final_answer || ""}</div>`}
+              ` : `
+                <div class="prose" style="margin:0;">${st.final_answer || ""}</div>
+                ${auditNote ? `<p class="sub" style="margin-top:0.45rem;"><strong>Audit Note (Staff Only):</strong> ${auditNote}</p>` : ""}
+              `}
             `;
             qBox.appendChild(div);
           });
@@ -642,7 +646,13 @@ Students taking full-time internships during semester weeks must submit an offer
             const badgeClass = status === "awaiting_human_approval" ? "b-warn" : (status === "rejected" ? "b-err" : "b-ok");
             const badgeLabel = status === "awaiting_human_approval"
               ? "⚠ Awaiting Staff Review"
-              : (status === "rejected" ? "✕ Rejected / Escalated by Staff" : "✓ Approved & Completed");
+              : (status === "rejected"
+                  ? "✕ Rejected by Staff"
+                  : (status === "approved"
+                      ? "✓ Approved by Staff"
+                      : (status === "clarification_needed"
+                          ? "Clarification Needed"
+                          : "✓ Verified & Completed")));
             const card = document.createElement("div");
             card.className = "q-card";
             card.innerHTML = `
@@ -651,7 +661,7 @@ Students taking full-time internships during semester weeks must submit an offer
                 <span class="badge ${badgeClass}">${badgeLabel}</span>
               </div>
               <p style="font-weight:600; margin:0.35rem 0 0.25rem;">${st.question || ""}</p>
-              <div class="prose" style="margin:0;">${st.final_answer || st.reviewed_answer || "Pending staff review..."}</div>
+              <div class="prose" style="margin:0;">${st.final_answer || ""}</div>
             `;
             sBox.appendChild(card);
           });

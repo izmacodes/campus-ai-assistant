@@ -1,20 +1,23 @@
 import json
 import uuid
 from pathlib import Path
-from typing import TypedDict, List, Dict, Optional
+from typing import Dict, List, Optional, TypedDict
 import httpx
-from langgraph.graph import StateGraph, END
 from langgraph.checkpoint.memory import MemorySaver
-from langgraph.types import interrupt, Command
+from langgraph.graph import END, StateGraph
+from langgraph.types import Command, interrupt
 from src.config import A2A_SPECIALIST_URL
-from src.rag_store import retrieve_passages
 from src.crew_agents import run_enquiry_draft, run_response_review
+from src.notifier import ESCALATION_STUDENT_MSG, format_student_decision
+from src.rag_store import is_meaningful_query, retrieve_passages
 
 
 class HelpdeskState(TypedDict):
     ticket_id: str
     student_email: str
     question: str
+    is_meaningful: bool
+    validation_message: str
     passages: List[Dict]
     draft_answer: str
     specialist_verdict: Dict
@@ -27,16 +30,50 @@ class HelpdeskState(TypedDict):
 
 
 def retrieve_and_draft_node(state: HelpdeskState) -> dict:
-    passages = retrieve_passages(state.get("question", ""), k=4)
+    question = state.get("question", "")
+    valid, reason = is_meaningful_query(question)
+    if not valid:
+        return {
+            "is_meaningful": False,
+            "validation_message": reason,
+            "passages": [],
+            "draft_answer": reason,
+        }
+
+    passages = retrieve_passages(question, k=4)
+    if not passages:
+        return {
+            "is_meaningful": True,
+            "validation_message": "",
+            "passages": [],
+            "draft_answer": ESCALATION_STUDENT_MSG,
+        }
+
     passages_text = "\n\n".join(p.get("content", "") for p in passages)
     try:
-        draft = run_enquiry_draft(state.get("question", ""), passages_text)
+        draft = run_enquiry_draft(question, passages_text)
     except Exception:
-        draft = passages_text or "Draft response pending staff review."
-    return {"passages": passages, "draft_answer": draft}
+        draft = passages[0].get("content", ESCALATION_STUDENT_MSG)
+    return {
+        "is_meaningful": True,
+        "validation_message": "",
+        "passages": passages,
+        "draft_answer": draft,
+    }
 
 
 def consult_a2a_specialist_node(state: HelpdeskState) -> dict:
+    if not state.get("is_meaningful", True):
+        return {
+            "specialist_verdict": {
+                "interpretation": "Enquiry needs clarification before policy lookup.",
+                "has_conflict": False,
+                "conflict_details": "",
+                "missing_evidence": False,
+                "missing_details": state.get("validation_message", ""),
+            }
+        }
+
     passages = state.get("passages") or []
     sources = {p.get("source", "") for p in passages}
     q_low = (state.get("question") or "").lower()
@@ -44,21 +81,22 @@ def consult_a2a_specialist_node(state: HelpdeskState) -> dict:
         ("fee_circular_2024.md" in sources and "fee_circular_2026.md" in sources)
         or ("waiver" in q_low and ("fee" in q_low or "gateway" in q_low or "late" in q_low))
     )
-    distances = [float(p["distance"]) for p in passages if "distance" in p and p["distance"] is not None]
-    missing_ev = (not passages) or bool(distances and min(distances) > 0.72)
+    missing_ev = len(passages) == 0
 
     fallback_verdict = {
-        "interpretation": "Policy audit completed.",
+        "interpretation": f"Audited question against {len(passages)} filtered policy passages.",
         "has_conflict": has_fee_conflict,
         "conflict_details": (
-            "Conflict between fee_circular_2024.md (INR 250 / 7 days / bank gateway waiver) "
-            "and fee_circular_2026.md (INR 500 / 5 days / scholarship-only waiver)."
+            "Conflict between fee_circular_2024.md and fee_circular_2026.md rules."
             if has_fee_conflict
             else ""
         ),
         "missing_evidence": missing_ev,
-        "missing_details": "No closely matching policy rule found in indexed campus documents." if missing_ev else "",
+        "missing_details": "No matching policy rule found in indexed campus documents." if missing_ev else "",
     }
+
+    if missing_ev:
+        return {"specialist_verdict": fallback_verdict}
 
     payload = {
         "jsonrpc": "2.0",
@@ -95,8 +133,35 @@ def consult_a2a_specialist_node(state: HelpdeskState) -> dict:
 
 
 def review_node(state: HelpdeskState) -> dict:
-    passages_text = "\n\n".join(p.get("content", "") for p in (state.get("passages") or []))
+    if not state.get("is_meaningful", True):
+        msg = state.get("validation_message") or "Please provide a clear campus policy question."
+        return {
+            "reviewed_answer": msg,
+            "needs_human_approval": False,
+            "escalation_reason": "Clarification required",
+            "final_answer": msg,
+        }
+
+    passages = state.get("passages") or []
+    passages_text = "\n\n".join(p.get("content", "") for p in passages)
     verdict = dict(state.get("specialist_verdict") or {})
+    has_conflict = bool(verdict.get("has_conflict", False))
+    missing = bool(verdict.get("missing_evidence", False)) or (len(passages) == 0)
+    needs_hitl = has_conflict or missing
+
+    if needs_hitl:
+        reasons = []
+        if has_conflict:
+            reasons.append(f"Policy Conflict: {verdict.get('conflict_details') or 'Conflicting policy rules detected'}")
+        if missing:
+            reasons.append(f"Missing Evidence: {verdict.get('missing_details') or 'No matching policy found in documents'}")
+        return {
+            "reviewed_answer": ESCALATION_STUDENT_MSG,
+            "needs_human_approval": True,
+            "escalation_reason": " | ".join(reasons),
+            "final_answer": ESCALATION_STUDENT_MSG,
+        }
+
     try:
         reviewed = run_response_review(
             state.get("question", ""),
@@ -107,21 +172,11 @@ def review_node(state: HelpdeskState) -> dict:
     except Exception:
         reviewed = state.get("draft_answer", "")
 
-    has_conflict = bool(verdict.get("has_conflict", False))
-    missing = bool(verdict.get("missing_evidence", False))
-    needs_hitl = has_conflict or missing
-
-    reasons = []
-    if has_conflict:
-        reasons.append(f"Circular Conflict: {verdict.get('conflict_details', 'Conflicting rules detected')}")
-    if missing:
-        reasons.append(f"Missing Evidence: {verdict.get('missing_details', 'No matching rule in documents')}")
-
     return {
         "reviewed_answer": reviewed,
-        "needs_human_approval": needs_hitl,
-        "escalation_reason": " | ".join(reasons) if reasons else "Verified against official circulars",
-        "final_answer": "" if needs_hitl else reviewed,
+        "needs_human_approval": False,
+        "escalation_reason": "Verified against relevant campus policy sections",
+        "final_answer": reviewed,
     }
 
 
@@ -131,26 +186,24 @@ def human_approval_node(state: HelpdeskState) -> dict:
         "question": state.get("question", ""),
         "escalation_reason": state.get("escalation_reason", ""),
         "proposed_answer": state.get("reviewed_answer", ""),
+        "passages": state.get("passages", []),
     })
 
     raw_decision = ((decision_payload or {}).get("decision") or "approve").lower()
     approved = raw_decision in ("approve", "approved")
-    edited_text = ((decision_payload or {}).get("edited_answer") or "").strip() or state.get("reviewed_answer", "")
+    edited_text = ((decision_payload or {}).get("edited_answer") or "").strip()
     staff_notes = ((decision_payload or {}).get("staff_notes") or "").strip()
 
-    if approved:
-        final_text = f"{edited_text}\n\n— Verified & Approved by Academic Administration"
-        if staff_notes:
-            final_text += f" (Note: {staff_notes})"
-    else:
-        final_text = (
-            "Your enquiry was rejected/escalated by Academic Administration for manual follow-up. "
-            f"Staff Note: {staff_notes or 'Requires manual policy clarification.'}"
-        )
+    final_text = format_student_decision(
+        decision="approve" if approved else "reject",
+        staff_note=staff_notes,
+        edited_answer=edited_text,
+    )
 
     return {
         "human_decision": "approve" if approved else "reject",
         "staff_notes": staff_notes,
+        "reviewed_answer": final_text,
         "final_answer": final_text,
         "needs_human_approval": False,
     }
@@ -183,6 +236,8 @@ def start_enquiry(question: str, student_email: str, ticket_id: Optional[str] = 
         "ticket_id": tid,
         "student_email": student_email,
         "question": question,
+        "is_meaningful": True,
+        "validation_message": "",
         "passages": [],
         "draft_answer": "",
         "specialist_verdict": {},
@@ -197,9 +252,17 @@ def start_enquiry(question: str, student_email: str, ticket_id: Optional[str] = 
     snapshot = helpdesk_graph.get_state(config)
     state_dict = dict(snapshot.values)
     is_waiting = bool(snapshot.next)
+
+    if not state_dict.get("is_meaningful", True):
+        status = "clarification_needed"
+    elif is_waiting:
+        status = "awaiting_human_approval"
+    else:
+        status = "completed"
+
     return {
         "ticket_id": tid,
-        "status": "awaiting_human_approval" if is_waiting else "completed",
+        "status": status,
         "state": state_dict,
     }
 
@@ -231,7 +294,7 @@ def resume_enquiry(
         final_state = dict(helpdesk_graph.get_state(config).values)
         return {
             "ticket_id": ticket_id,
-            "status": "completed" if norm_decision == "approve" else "rejected",
+            "status": "approved" if norm_decision == "approve" else "rejected",
             "state": final_state,
         }
 
@@ -239,23 +302,18 @@ def resume_enquiry(
     tickets = json.loads(tickets_path.read_text(encoding="utf-8")) if tickets_path.exists() else {}
     existing = tickets.get(ticket_id, {"ticket_id": ticket_id, "state": {}})
     st = dict(existing.get("state") or {})
-    base_ans = (edited_answer or "").strip() or st.get("reviewed_answer") or existing.get("final_answer") or ""
-    if norm_decision == "approve":
-        final_ans = f"{base_ans}\n\n— Verified & Approved by Academic Administration"
-        if staff_notes.strip():
-            final_ans += f" (Note: {staff_notes.strip()})"
-        new_status = "completed"
-    else:
-        final_ans = (
-            "Your enquiry was rejected/escalated by Academic Administration for manual follow-up. "
-            f"Staff Note: {staff_notes.strip() or 'Requires manual policy clarification.'}"
-        )
-        new_status = "rejected"
+    final_ans = format_student_decision(
+        decision=norm_decision,
+        staff_note=staff_notes,
+        edited_answer=edited_answer,
+    )
+    new_status = "approved" if norm_decision == "approve" else "rejected"
 
-    st.setdefault("student_email", existing.get("student_email", "student.demo@campus.edu"))
+    st.setdefault("student_email", existing.get("student_email", "izzspamzfrr@gmail.com"))
     st.setdefault("question", existing.get("question", ""))
     st["human_decision"] = norm_decision
-    st["staff_notes"] = staff_notes.strip()
+    st["staff_notes"] = (staff_notes or "").strip()
+    st["reviewed_answer"] = final_ans
     st["final_answer"] = final_ans
     st["needs_human_approval"] = False
 
