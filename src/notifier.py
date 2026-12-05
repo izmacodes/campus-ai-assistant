@@ -58,10 +58,12 @@ def _clean_email_answer(text: str) -> str:
     if not text:
         return ""
     staff_suffix = ""
-    tag = nl + nl + "- Verified & Approved"
+    tag = "Verified & Approved"
     if tag in text:
-        text, tail = text.split(tag, 1)
-        staff_suffix = tag + tail
+        idx = text.rfind(nl + nl)
+        if idx != -1 and tag in text[idx:]:
+            text, tail = text[:idx], text[idx:]
+            staff_suffix = tail
     markers = (
         nl + nl + "A2A Verdict:",
         nl + "A2A Verdict:",
