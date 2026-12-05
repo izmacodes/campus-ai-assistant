@@ -64,6 +64,36 @@ def _clean_email_answer(text: str) -> str:
     return text.strip()
 
 
+
+def _dispatch_ticket_email(rec: dict, fallback_email: str = "", fallback_question: str = "", fallback_answer: str = "", stage_override: str = "") -> None:
+    st = rec.get("state") if isinstance(rec.get("state"), dict) else {}
+    to_addr = (st.get("student_email") or rec.get("student_email") or fallback_email or "izzspamzfrr@gmail.com").strip()
+    q_text = (st.get("question") or rec.get("question") or fallback_question or "").strip()
+    t_id = (rec.get("ticket_id") or "TICKET").strip()
+    status_val = (rec.get("status") or "updated").strip()
+    if stage_override:
+        stage_val = stage_override
+    elif status_val == "awaiting_human_approval" or st.get("needs_human_approval"):
+        stage_val = "Escalated to Staff Review"
+    else:
+        stage_val = "Enquiry Submitted"
+    raw_ans = (
+        fallback_answer
+        or st.get("reviewed_answer")
+        or st.get("final_answer")
+        or rec.get("answer")
+        or ("Queued for staff verification." if status_val == "awaiting_human_approval" else "")
+    )
+    print(f"[api_server] Triggering email for {t_id} | stage={stage_val} | status={status_val} | to={to_addr}")
+    send_ticket_email(
+        to_email=to_addr,
+        ticket_id=t_id,
+        stage=stage_val,
+        question=q_text,
+        answer=raw_ans,
+        status=status_val,
+    )
+
 app = FastAPI(title="Campus Helpdesk Multi-Agent Orchestrator", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
@@ -160,19 +190,8 @@ def create_enquiry(req: EnquiryRequest):
                 out["state"][_k] = _clean_email_answer(out["state"][_k])
     out["updated_at"] = datetime.now(timezone.utc).isoformat()
     TICKETS[out["ticket_id"]] = out
-    try:
-        _st = out.get("state") if isinstance(out.get("state"), dict) else {}
-        send_ticket_email(
-            to_email=_st.get("student_email") or out.get("student_email") or req.student_email,
-            ticket_id=out.get("ticket_id", "TICKET"),
-            stage="Enquiry Submitted" if not _st.get("needs_human_approval") else "Escalated to Staff Review",
-            question=_st.get("question") or req.question,
-            answer=_clean_email_answer(_st.get("final_answer")) or _st.get("reviewed_answer") or "Queued for staff verification.",
-            status=out.get("status", "completed"),
-        )
-    except Exception:
-        pass
     save_tickets()
+    _dispatch_ticket_email(out, fallback_email=getattr(req, 'student_email', ''), fallback_question=getattr(req, 'question', ''))
     return out
 
 
@@ -193,20 +212,7 @@ def approve_ticket(ticket_id: str, req: ApprovalRequest):
     out["updated_at"] = datetime.now(timezone.utc).isoformat()
     TICKETS[ticket_id] = out
     save_tickets()
-    try:
-        _rec = TICKETS.get(ticket_id, {})
-        _st = _rec.get("state") if isinstance(_rec.get("state"), dict) else {}
-        _status = _rec.get("status") or req.decision
-        send_ticket_email(
-            to_email=_st.get("student_email") or _rec.get("student_email") or "izzspamzfrr@gmail.com",
-            ticket_id=ticket_id,
-            stage=f"Staff Decision: {_status.upper()}",
-            question=_st.get("question") or _rec.get("question") or "",
-            answer=_clean_email_answer(_st.get("final_answer")) or req.edited_answer or req.staff_notes or "",
-            status=_status,
-        )
-    except Exception:
-        pass
+    _dispatch_ticket_email(out, fallback_answer=(getattr(req, 'edited_answer', '') or getattr(req, 'staff_notes', '') or ''), stage_override=f\"Staff Decision: {(out.get('status') or getattr(req, 'decision', '') or 'UPDATED').upper()}\")
     return out
 
 

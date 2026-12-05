@@ -2,7 +2,7 @@ import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib import request, error
+from urllib import error, request
 
 
 def _load_env() -> None:
@@ -60,7 +60,7 @@ def send_ticket_email(
     _load_env()
     clean_q = (question or "").replace(" [via-n8n]", "").strip()
     clean_a = _clean_email_answer(answer)
-    recipient = (to_email or "izzspamzfrr@gmail.com").strip()
+    recipient = (to_email or "izzspamzfrr@gmail.com").strip() or "izzspamzfrr@gmail.com"
     _log_local_email(recipient, ticket_id, stage, clean_q, clean_a, status)
 
     if "[via-n8n]" in (question or ""):
@@ -74,27 +74,27 @@ def send_ticket_email(
     payload = {
         "student_email": recipient,
         "question": f"{clean_q} [via-n8n]",
-        "ticket_id": ticket_id,
-        "stage": stage,
-        "status": status,
+        "ticket_id": ticket_id or "TICKET",
+        "stage": stage or "Ticket Update",
+        "status": status or "updated",
         "answer": clean_a,
     }
 
     req = request.Request(
         webhook_url,
-        data=json.dumps(payload).encode("utf-8"),
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
         headers={"Content-Type": "application/json"},
         method="POST",
     )
 
     try:
-        with request.urlopen(req, timeout=12) as resp:
+        with request.urlopen(req, timeout=15) as resp:
             ok = 200 <= resp.status < 300
-            print(f"[n8n notifier] {ticket_id} ({stage}) -> HTTP {resp.status} (ok={ok})")
+            print(f"[n8n notifier] Sent {ticket_id} | stage={stage} | to={recipient} -> HTTP {resp.status}")
             return ok
     except error.URLError as exc:
-        print(f"[n8n notifier] Webhook unreachable ({webhook_url}): {exc}")
+        print(f"[n8n notifier] Failed reaching {webhook_url} for {ticket_id}: {exc}")
         return False
     except Exception as exc:
-        print(f"[n8n notifier] Error ({webhook_url}): {exc}")
+        print(f"[n8n notifier] Unexpected error for {ticket_id}: {exc}")
         return False
