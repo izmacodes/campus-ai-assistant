@@ -171,7 +171,7 @@ def approve_ticket(ticket_id: str, req: ApprovalRequest):
         _st = _rec.get("state") if isinstance(_rec.get("state"), dict) else {}
         _status = _rec.get("status") or req.decision
         send_ticket_email(
-            to_email=_st.get("student_email") or _rec.get("student_email") or "afeefaizma@gmail.com",
+            to_email=_st.get("student_email") or _rec.get("student_email") or "izzspamzfrr@gmail.com",
             ticket_id=ticket_id,
             stage=f"Staff Decision: {_status.upper()}",
             question=_st.get("question") or _rec.get("question") or "",

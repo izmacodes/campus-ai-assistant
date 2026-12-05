@@ -1604,5 +1604,1255 @@
       "final_answer": "To answer your question, I'll break it down into two parts: booking a GPU workstation in the computing lab and submitting an internship NOC.\n\n**Booking a GPU workstation in the computing lab:**\nYou can book a GPU workstation for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]. This rule is clear and well-defined, with no apparent conflicts or missing evidence.\n\n**Submitting an internship NOC:**\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance [lab_and_internship_policy.md | Section 2: Industry Internship NOC]. However, I noticed a potential conflict with the hostel curfew and gate timings, which states that first-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends [hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]. This rule does not explicitly state the deadline for submitting an internship NOC, but it does mention that senior residents may enter up to 11:00 PM with biometric sign-in.\n\nAdditionally, I found a note in the scholarship and fees 2026 document that mentions students with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records [scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]. While this rule is not directly related to internship NOCs, it highlights the importance of verifying deadlines with the relevant offices.\n\nA2A Verdict: {'interpretation': 'Book GPU workstation for up to 3 hours, submit NOC 10 days in advance', 'has_conflict': True, 'conflict_details': 'Hostel curfew and gate timings may conflict with internship NOC submission deadline', 'missing_evidence': False, 'missing_details': ''}\n\nStaff Approval Required: Yes, due to the potential conflict with the hostel curfew and gate timings. Staff review is necessary to clarify the deadline for submitting an internship NOC and ensure that it aligns with the relevant policies and procedures."
     },
     "updated_at": "2026-12-03T20:02:34.897939+00:00"
+  },
+  "TKT-8CAD2C": {
+    "ticket_id": "TKT-8CAD2C",
+    "status": "completed",
+    "state": {
+      "ticket_id": "TKT-8CAD2C",
+      "student_email": "afeefaizma@gmail.com",
+      "question": "Which late fee applies right now\u2014the 2024 fee circular or the 2026 fee circular?\").",
+      "passages": [
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 2: Late Fee Conflict Note",
+          "content": "[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.",
+          "distance": 0.4819
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 1: Merit-Cum-Means Scholarship",
+          "content": "[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.",
+          "distance": 0.7867
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.8753
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.8989
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the expected criteria as the question is unclear and does not directly relate to the provided passages. The passages appear to be related to scholarship and fees, hostel and mess rules, and do not mention late fees.\n\nHowever, I can suggest that the question may be referring to the late fee circular that is currently in effect. According to the [scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note], students with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.\n\nUnfortunately, I am unable to provide a more specific answer as the question does not provide enough context or information about the current late fee circular. If you could provide more information or clarify the question, I would be happy to try and assist you further.",
+      "specialist_verdict": {
+        "interpretation": "The 2026 fee circular applies right now.",
+        "has_conflict": false,
+        "conflict_details": "",
+        "missing_evidence": false,
+        "missing_details": ""
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the expected criteria as the question is unclear and does not directly relate to the provided passages. The passages appear to be related to scholarship and fees, hostel and mess rules, and do not mention late fees.\n\nHowever, I can suggest that the question may be referring to the late fee circular that is currently in effect. According to the [scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note], students with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.\n\nUnfortunately, I am unable to provide a more specific answer as the question does not provide enough context or information about the current late fee circular. If you could provide more information or clarify the question, I would be happy to try and assist you further.\n\nA2A Verdict:\n{'interpretation': 'The 2026 fee circular applies right now.', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': False, 'missing_details': ''}\nPassages:\n[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.\n\n[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\nNote: The provided passages do not mention late fees, and the question is unclear. The A2A verdict indicates that there is no conflict or missing evidence, but this is based on the assumption that the question is referring to the late fee circular that is currently in effect.",
+      "needs_human_approval": false,
+      "escalation_reason": "Verified against official circulars",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": "I'm unable to provide a response that meets the expected criteria as the question is unclear and does not directly relate to the provided passages. The passages appear to be related to scholarship and fees, hostel and mess rules, and do not mention late fees.\n\nHowever, I can suggest that the question may be referring to the late fee circular that is currently in effect. According to the [scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note], students with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.\n\nUnfortunately, I am unable to provide a more specific answer as the question does not provide enough context or information about the current late fee circular. If you could provide more information or clarify the question, I would be happy to try and assist you further.\n\nA2A Verdict:\n{'interpretation': 'The 2026 fee circular applies right now.', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': False, 'missing_details': ''}\nPassages:\n[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.\n\n[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\nNote: The provided passages do not mention late fees, and the question is unclear. The A2A verdict indicates that there is no conflict or missing evidence, but this is based on the assumption that the question is referring to the late fee circular that is currently in effect."
+    },
+    "updated_at": "2026-12-05T09:25:58.284084+00:00"
+  },
+  "TKT-CC400E": {
+    "ticket_id": "TKT-CC400E",
+    "status": "rejected",
+    "state": {
+      "ticket_id": "TKT-CC400E",
+      "student_email": "afeefaizma@gmail.com",
+      "question": "What is the attendance requirement? [via-n8n]",
+      "passages": [
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.8947
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 1: Merit-Cum-Means Scholarship",
+          "content": "[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.",
+          "distance": 0.9202
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.9261
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 2: Late Fee Conflict Note",
+          "content": "[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.",
+          "distance": 0.9299
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the specified criteria. The provided passages do not mention the attendance requirement. \n\nHowever, I can suggest that the attendance requirement might be mentioned in other sections of the campus policies. If you could provide more context or clarify which policy section you are referring to, I'll be happy to assist you further.",
+      "specialist_verdict": {
+        "interpretation": "Attendance requirement: First-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends.",
+        "has_conflict": false,
+        "conflict_details": "",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the specified criteria. The provided passages do not mention the attendance requirement.\n\nHowever, I can suggest that the attendance requirement might be mentioned in other sections of the campus policies. If you could provide more context or clarify which policy section you are referring to, I'll be happy to assist you further.\n\nA2A Verdict:\n{'interpretation': 'Attendance requirement: First-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends.', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.\n\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.",
+      "needs_human_approval": false,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": "reject",
+      "staff_notes": "",
+      "final_answer": "Your enquiry was rejected/escalated by Academic Administration for manual follow-up. Staff Note: Requires manual policy clarification."
+    },
+    "updated_at": "2026-12-05T11:32:12.180810+00:00"
+  },
+  "TKT-840210": {
+    "ticket_id": "TKT-840210",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-840210",
+      "student_email": "afeefaizma@gmail.com",
+      "question": "What is the attendance requirement? [via-n8n]",
+      "passages": [
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.8947
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 1: Merit-Cum-Means Scholarship",
+          "content": "[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.",
+          "distance": 0.9202
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.9261
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 2: Late Fee Conflict Note",
+          "content": "[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.",
+          "distance": 0.9299
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the specified criteria. The provided passages do not mention the attendance requirement. \n\nHowever, I can suggest that the attendance requirement might be mentioned in other sections of the campus policies. If you could provide more context or clarify which policy section you are referring to, I'll be happy to assist you further.",
+      "specialist_verdict": {
+        "interpretation": "Attendance requirement: First-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends.",
+        "has_conflict": false,
+        "conflict_details": "",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the specified criteria. The provided passages do not mention the attendance requirement.\n\nHowever, I can suggest that the attendance requirement might be mentioned in other sections of the campus policies. If you could provide more context or clarify which policy section you are referring to, I'll be happy to assist you further.\n\nA2A Verdict:\n{'interpretation': 'Attendance requirement: First-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends.', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.\n\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.",
+      "needs_human_approval": true,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T09:43:11.483720+00:00"
+  },
+  "TKT-D2AF1F": {
+    "ticket_id": "TKT-D2AF1F",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-D2AF1F",
+      "student_email": "afeefaizma@gmail.com",
+      "question": "Can I get attendance exemption for a hackathon? [via-n8n]",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.8438
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9736
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.985
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 1.0515
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for a hackathon. \n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions booking GPU workstations for coursework and capstone projects. If you're looking for information on attending events or activities, I recommend checking the [student_policy.md | Section 3: Student Events and Activities] passage (not provided).",
+      "specialist_verdict": {
+        "interpretation": "No",
+        "has_conflict": false,
+        "conflict_details": "Attendance exemption for hackathon is not explicitly mentioned in the provided policies.",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions booking GPU workstations for coursework and capstone projects. If you're looking for information on attending events or activities, I recommend checking the [student_policy.md | Section 3: Student Events and Activities] passage (not provided).\n\nA2A Verdict:\n{'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon is not explicitly mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+      "needs_human_approval": true,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T09:54:38.419670+00:00"
+  },
+  "TKT-575F39": {
+    "ticket_id": "TKT-575F39",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-575F39",
+      "student_email": "afeefaizma@gmail.com",
+      "question": "What is the attendance requirement? [via-n8n]",
+      "passages": [
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.8947
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 1: Merit-Cum-Means Scholarship",
+          "content": "[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.",
+          "distance": 0.9202
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.9261
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 2: Late Fee Conflict Note",
+          "content": "[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.",
+          "distance": 0.9299
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the specified criteria. The provided passages do not mention the attendance requirement. \n\nHowever, I can suggest that the attendance requirement might be mentioned in other sections of the campus policies. If you could provide more context or clarify which policy section you are referring to, I'll be happy to assist you further.",
+      "specialist_verdict": {
+        "interpretation": "Attendance requirement: First-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends.",
+        "has_conflict": false,
+        "conflict_details": "",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the specified criteria. The provided passages do not mention the attendance requirement.\n\nHowever, I can suggest that the attendance requirement might be mentioned in other sections of the campus policies. If you could provide more context or clarify which policy section you are referring to, I'll be happy to assist you further.\n\nA2A Verdict:\n{'interpretation': 'Attendance requirement: First-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends.', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.\n\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.",
+      "needs_human_approval": true,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T09:58:38.456813+00:00"
+  },
+  "TKT-EB3F9B": {
+    "ticket_id": "TKT-EB3F9B",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-EB3F9B",
+      "student_email": "afeefaizma@gmail.com",
+      "question": "Can I get attendance exemption for participating in an inter-college hackathon this week?",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.7514
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.8648
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.8706
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 0.8891
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain any information related to attendance exemption for participating in an inter-college hackathon. \n\nHowever, I can suggest that you contact the Campus Helpdesk or the relevant authorities to inquire about the specific policies and procedures related to attendance exemptions for participating in external events. They will be able to provide you with the most accurate and up-to-date information.",
+      "specialist_verdict": {
+        "interpretation": "Participating in an inter-college hackathon may not be considered a valid reason for attendance exemption as it is not explicitly mentioned in the provided policies.",
+        "has_conflict": false,
+        "conflict_details": "",
+        "missing_evidence": true,
+        "missing_details": true
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain any information related to attendance exemption for participating in an inter-college hackathon.\n\nHowever, I can suggest that you contact the Campus Helpdesk or the relevant authorities to inquire about the specific policies and procedures related to attendance exemptions for participating in external events. They will be able to provide you with the most accurate and up-to-date information.\n\nA2A Verdict:\n{'interpretation': 'Participating in an inter-college hackathon may not be considered a valid reason for attendance exemption as it is not explicitly mentioned in the provided policies.', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': True, 'missing_details': True}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.\n\nNote: The provided passages do not contain any information related to attendance exemption for participating in an inter-college hackathon. Therefore, the rule is not in the documents and needs staff review.",
+      "needs_human_approval": true,
+      "escalation_reason": "Missing Evidence: True",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T10:22:27.621082+00:00"
+  },
+  "TKT-2904B7": {
+    "ticket_id": "TKT-2904B7",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-2904B7",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Can I get attendance exemption and deadline extension for exams if I represent the college in a national-level hackathon this Friday?",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.7114
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 0.8252
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 2: Late Fee Conflict Note",
+          "content": "[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.",
+          "distance": 0.8252
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.8311
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain information about attendance exemption, deadline extension for exams, or hackathons. \n\nHowever, I can suggest that you contact the relevant authorities or the helpdesk for more information on the specific policies and procedures related to your question.",
+      "specialist_verdict": {
+        "interpretation": "Representing the college in a national-level hackathon may not be a valid reason for attendance exemption and deadline extension.",
+        "has_conflict": true,
+        "conflict_details": "No specific policy or provision is mentioned in the provided documents that directly addresses attending a hackathon as a valid reason for exemptions or extensions.",
+        "missing_evidence": false,
+        "missing_details": ""
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain information about attendance exemption, deadline extension for exams, or hackathons.\n\nHowever, I can suggest that you contact the relevant authorities or the helpdesk for more information on the specific policies and procedures related to your question.\n\nA2A Verdict:\n{'interpretation': 'Representing the college in a national-level hackathon may not be a valid reason for attendance exemption and deadline extension.', 'has_conflict': True, 'conflict_details': 'No specific policy or provision is mentioned in the provided documents that directly addresses attending a hackathon as a valid reason for exemptions or extensions.', 'missing_evidence': False, 'missing_details': ''}\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.\n\n[scholarship_and_fees_2026.md | Section 2: Late Fee Conflict Note]\nStudents with verified scholarship letters should confirm current-semester late fee deadlines with the Finance Office alongside circular records.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+      "needs_human_approval": true,
+      "escalation_reason": "Circular Conflict: No specific policy or provision is mentioned in the provided documents that directly addresses attending a hackathon as a valid reason for exemptions or extensions.",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T11:06:36.224188+00:00"
+  },
+  "TKT-02CA93": {
+    "ticket_id": "TKT-02CA93",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-02CA93",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Test attendance exemption for hackathon",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.7754
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9516
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9887
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 1.0102
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the expected criteria as the provided passages do not mention test attendance exemption for hackathon. The passages only cover lab access, hostel rules, and internship policies.\n\nHowever, I can suggest that you contact the Campus Helpdesk or the relevant authorities to inquire about the test attendance exemption policy for hackathon. They may be able to provide you with the most up-to-date and accurate information.\n\nIf you would like, I can try to help you draft a response that asks for clarification on the policy, citing the relevant passages. For example:\n\n\"Regarding the test attendance exemption for hackathon, I couldn't find any information on this topic in the provided passages. Could you please clarify the policy for test attendance exemptions for hackathon? I would appreciate it if you could provide me with the relevant information or direct me to the correct resource.\n\n[lab_and_internship_policy.md, Section 1: Computing & AI Lab Access]\n[hostel_and_mess_rules.md, Section 1: Hostel Curfew & Gate Timings]\n[hostel_and_mess_rules.md, Section 2: Dining Hall & Mess Rebate]\n[lab_and_internship_policy.md, Section 2: Industry Internship NOC]\"",
+      "specialist_verdict": {
+        "interpretation": "Test attendance exemption for hackathon is not mentioned in the provided passages.",
+        "has_conflict": false,
+        "conflict_details": "",
+        "missing_evidence": true,
+        "missing_details": true
+      },
+      "reviewed_answer": "**Reviewed Response with Citations and Conflict/Missing-Evidence Notes**\n\nI'm unable to provide a response that meets the expected criteria as the provided passages do not mention test attendance exemption for hackathon. The passages only cover lab access, hostel rules, and internship policies.\n\nRegarding the test attendance exemption for hackathon, I couldn't find any information on this topic in the provided passages. Could you please clarify the policy for test attendance exemptions for hackathon? I would appreciate it if you could provide me with the relevant information or direct me to the correct resource.\n\n**Passages:**\n\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.\n\n**A2A Verdict:**\n{'interpretation': 'Test attendance exemption for hackathon is not mentioned in the provided passages.', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': True, 'missing_details': True}\n\n**Note:** The rule for test attendance exemption for hackathon is not present in the provided passages. Therefore, it is considered missing evidence and requires staff review.",
+      "needs_human_approval": true,
+      "escalation_reason": "Missing Evidence: True",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T11:11:43.908193+00:00"
+  },
+  "TKT-B85C85": {
+    "ticket_id": "TKT-B85C85",
+    "status": "rejected",
+    "state": {
+      "ticket_id": "TKT-B85C85",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Can I get attendance exemption for participating in a hackathon?",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.801
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9457
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9564
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 1.0129
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the expected criteria. The passages provided do not mention attendance exemption for participating in a hackathon. \n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction. But this does not provide any information on attendance exemption for participating in a hackathon.\n\nIf you could provide more context or clarify the relevant policy, I'll be happy to assist you further.",
+      "specialist_verdict": {
+        "interpretation": "No",
+        "has_conflict": false,
+        "conflict_details": "Attendance exemption for hackathon participation is not mentioned in the provided policies.",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the expected criteria. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction. But this does not provide any information on attendance exemption for participating in a hackathon.\n\nIf you could provide more context or clarify the relevant policy, I'll be happy to assist you further.\n\nA2A Verdict:\n{'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+      "needs_human_approval": false,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": "reject",
+      "staff_notes": "no",
+      "final_answer": "Your enquiry was rejected/escalated by Academic Administration for manual follow-up. Staff Note: no"
+    },
+    "updated_at": "2026-12-05T11:26:21.193924+00:00"
+  },
+  "TKT-66D9DB": {
+    "ticket_id": "TKT-66D9DB",
+    "status": "completed",
+    "state": {
+      "ticket_id": "TKT-66D9DB",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Can I get attendance exemption for participating in a hackathon?",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.801
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9457
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9564
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 1.0129
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the expected criteria. The passages provided do not mention attendance exemption for participating in a hackathon. \n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction. But this does not provide any information on attendance exemption for participating in a hackathon.\n\nIf you could provide more context or clarify the relevant policy, I'll be happy to assist you further.",
+      "specialist_verdict": {
+        "interpretation": "No",
+        "has_conflict": false,
+        "conflict_details": "Attendance exemption for hackathon participation is not explicitly mentioned in the provided policies.",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the expected criteria. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction. But this does not provide any information on attendance exemption for participating in a hackathon.\n\nIf you could provide more context or clarify the relevant policy, I'll be happy to assist you further.\n\nA2A Verdict:\n{'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not explicitly mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+      "needs_human_approval": false,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": "approve",
+      "staff_notes": "done u will get",
+      "final_answer": "I'm unable to provide a response that meets the expected criteria. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction. But this does not provide any information on attendance exemption for participating in a hackathon.\n\nIf you could provide more context or clarify the relevant policy, I'll be happy to assist you further.\n\nA2A Verdict:\n{'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not explicitly mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.\n\n\u2014 Verified & Approved by Academic Administration (Note: done u will get)"
+    },
+    "updated_at": "2026-12-05T11:20:09.864803+00:00"
+  },
+  "TKT-EC3BE1": {
+    "ticket_id": "TKT-EC3BE1",
+    "status": "rejected",
+    "state": {
+      "ticket_id": "TKT-EC3BE1",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Can I get attendance exemption for participating in a hackathon? [via-n8n]",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.8195
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9687
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9794
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 1.0264
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon. \n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+      "specialist_verdict": {
+        "interpretation": "No",
+        "has_conflict": false,
+        "conflict_details": "Attendance exemption for hackathon participation is not mentioned in the provided policies.",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\nA2A Verdict:\n- {'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+      "needs_human_approval": false,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": "reject",
+      "staff_notes": "",
+      "final_answer": "Your enquiry was rejected/escalated by Academic Administration for manual follow-up. Staff Note: Requires manual policy clarification."
+    },
+    "updated_at": "2026-12-05T11:26:40.026047+00:00"
+  },
+  "TKT-36EA69": {
+    "ticket_id": "TKT-36EA69",
+    "status": "completed",
+    "state": {
+      "ticket_id": "TKT-36EA69",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Can I get attendance exemption for participating in a hackathon? [via-n8n]",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.8195
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9687
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9794
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 1.0264
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon. \n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+      "specialist_verdict": {
+        "interpretation": "No",
+        "has_conflict": false,
+        "conflict_details": "Attendance exemption for hackathon participation is not mentioned in the provided policies.",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\nA2A Verdict:\n- {'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+      "needs_human_approval": false,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": "approve",
+      "staff_notes": "",
+      "final_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\nA2A Verdict:\n- {'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.\n\n\u2014 Verified & Approved by Academic Administration"
+    },
+    "updated_at": "2026-12-05T11:26:46.391533+00:00"
+  },
+  "TKT-70619E": {
+    "ticket_id": "TKT-70619E",
+    "status": "rejected",
+    "state": {
+      "ticket_id": "TKT-70619E",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Can I get attendance exemption for participating in a hackathon? [via-n8n]",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.8195
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9687
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9794
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 1.0264
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon. \n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+      "specialist_verdict": {
+        "interpretation": "No",
+        "has_conflict": false,
+        "conflict_details": "Attendance exemption for hackathon participation is not mentioned in the provided policies.",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\nA2A Verdict:\n- {'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+      "needs_human_approval": false,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": "reject",
+      "staff_notes": "",
+      "final_answer": "Your enquiry was rejected/escalated by Academic Administration for manual follow-up. Staff Note: Requires manual policy clarification."
+    },
+    "updated_at": "2026-12-05T11:26:41.968906+00:00"
+  },
+  "TKT-026124": {
+    "ticket_id": "TKT-026124",
+    "status": "completed",
+    "state": {
+      "ticket_id": "TKT-026124",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Can I get attendance exemption for participating in a hackathon? [via-n8n]",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.8195
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9687
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9794
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 1.0264
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon. \n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+      "specialist_verdict": {
+        "interpretation": "No",
+        "has_conflict": false,
+        "conflict_details": "Attendance exemption for hackathon participation is not mentioned in the provided policies.",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\nA2A Verdict:\n- {'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+      "needs_human_approval": false,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": "approve",
+      "staff_notes": "",
+      "final_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\nA2A Verdict:\n- {'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.\n\n\u2014 Verified & Approved by Academic Administration"
+    },
+    "updated_at": "2026-12-05T11:26:47.708923+00:00"
+  },
+  "TKT-E84A77": {
+    "ticket_id": "TKT-E84A77",
+    "status": "completed",
+    "state": {
+      "ticket_id": "TKT-E84A77",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Can I get attendance exemption for participating in a hackathon? [via-n8n]",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.8195
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9687
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9794
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 1.0264
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon. \n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+      "specialist_verdict": {
+        "interpretation": "No",
+        "has_conflict": false,
+        "conflict_details": "Attendance exemption for hackathon participation is not mentioned in the provided policies.",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\nA2A Verdict:\n- {'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+      "needs_human_approval": false,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": "approve",
+      "staff_notes": "",
+      "final_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\nA2A Verdict:\n- {'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.\n\n\u2014 Verified & Approved by Academic Administration"
+    },
+    "updated_at": "2026-12-05T11:31:48.924699+00:00"
+  },
+  "TKT-1C4141": {
+    "ticket_id": "TKT-1C4141",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-1C4141",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Can I get attendance exemption for participating in a hackathon? [via-n8n]",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.8195
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9687
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9794
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 1.0264
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon. \n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+      "specialist_verdict": {
+        "interpretation": "No",
+        "has_conflict": false,
+        "conflict_details": "Attendance exemption for hackathon participation is not mentioned in the provided policies.",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\nA2A Verdict:\n- {'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+      "needs_human_approval": true,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T11:27:07.183769+00:00"
+  },
+  "TKT-B03857": {
+    "ticket_id": "TKT-B03857",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-B03857",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Can I get attendance exemption for participating in a hackathon? [via-n8n]",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.8195
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9687
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9794
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 1.0264
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon. \n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+      "specialist_verdict": {
+        "interpretation": "No",
+        "has_conflict": false,
+        "conflict_details": "Attendance exemption for hackathon participation is not mentioned in the provided policies.",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\nA2A Verdict:\n- {'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+      "needs_human_approval": true,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T11:27:21.357304+00:00"
+  },
+  "TKT-BAB287": {
+    "ticket_id": "TKT-BAB287",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-BAB287",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Can I get attendance exemption for participating in a hackathon? [via-n8n]",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.8195
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9687
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9794
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 1.0264
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon. \n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+      "specialist_verdict": {
+        "interpretation": "No",
+        "has_conflict": false,
+        "conflict_details": "Attendance exemption for hackathon participation is not mentioned in the provided policies.",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\nA2A Verdict:\n- {'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+      "needs_human_approval": true,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T11:27:33.937741+00:00"
+  },
+  "TKT-E0466E": {
+    "ticket_id": "TKT-E0466E",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-E0466E",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Can I get attendance exemption for participating in a hackathon? [via-n8n]",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.8195
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9687
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9794
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 1.0264
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon. \n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+      "specialist_verdict": {
+        "interpretation": "No",
+        "has_conflict": false,
+        "conflict_details": "Attendance exemption for hackathon participation is not mentioned in the provided policies.",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not mention attendance exemption for participating in a hackathon.\n\nHowever, I can suggest that you refer to the [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access] passage, which mentions registered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\nA2A Verdict:\n- {'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for hackathon participation is not mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+      "needs_human_approval": true,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T11:30:13.503168+00:00"
+  },
+  "TKT-FE6840": {
+    "ticket_id": "TKT-FE6840",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-FE6840",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Can I get attendance exemption for representing CMRIT at a national hackathon?",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.8125
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.943
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9552
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 1: Merit-Cum-Means Scholarship",
+          "content": "[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.",
+          "distance": 0.9735
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain any information related to attendance exemption for representing CMRIT at a national hackathon. \n\nThe passages provided are related to lab access, hostel rules, and scholarship policies, but do not cover the specific scenario of attending a national hackathon. \n\nIf you could provide more context or clarify the relevant policy, I'll be happy to assist you in finding the correct information.",
+      "specialist_verdict": {
+        "interpretation": "Not applicable",
+        "has_conflict": false,
+        "conflict_details": "",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain any information related to attendance exemption for representing CMRIT at a national hackathon.\n\nThe passages provided are related to lab access, hostel rules, and scholarship policies, but do not cover the specific scenario of attending a national hackathon.\n\nIf you could provide more context or clarify the relevant policy, I'll be happy to assist you in finding the correct information.\n\nA2A Verdict:\n{'interpretation': 'Not applicable', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.",
+      "needs_human_approval": true,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T11:33:22.157509+00:00"
+  },
+  "TKT-E3A173": {
+    "ticket_id": "TKT-E3A173",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-E3A173",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Can I get attendance exemption for representing CMRIT at a national hackathon? [via-n8n]",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.819
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9514
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9592
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 1: Merit-Cum-Means Scholarship",
+          "content": "[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.",
+          "distance": 0.965
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain any information related to attendance exemption for representing CMRIT at a national hackathon. \n\nThe passages provided are related to lab access, hostel rules, dining hall and mess rebate, hostel curfew and gate timings, and merit-cum-means scholarship. None of these passages provide information on attendance exemption for representing CMRIT at a national hackathon.\n\nIf you could provide more context or clarify the relevant policy, I'll be happy to assist you in providing a concise and accurate response.",
+      "specialist_verdict": {
+        "interpretation": "No",
+        "has_conflict": false,
+        "conflict_details": "Attendance exemption for attending a hackathon is not explicitly mentioned in the provided policies.",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "**Reviewed Response**\n\nAfter reviewing the provided passages, I am unable to provide a response that meets the requirements. The passages provided do not contain any information related to attendance exemption for representing CMRIT at a national hackathon.\n\nThe passages provided are related to lab access, hostel rules, dining hall and mess rebate, hostel curfew and gate timings, and merit-cum-means scholarship. None of these passages provide information on attendance exemption for representing CMRIT at a national hackathon.\n\n**Passages with Citations:**\n\n1. [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n2. [hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n3. [hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n4. [scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.\n\n**A2A Verdict:**\n\n* {'interpretation': 'No', 'has_conflict': False, 'conflict_details': 'Attendance exemption for attending a hackathon is not explicitly mentioned in the provided policies.', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\n**Staff Review Required:**\n\nDue to the absence of information on attendance exemption for representing CMRIT at a national hackathon, staff review is required to clarify the relevant policy and provide a concise and accurate response.",
+      "needs_human_approval": true,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T11:33:42.894339+00:00"
+  },
+  "TKT-B60FBB": {
+    "ticket_id": "TKT-B60FBB",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-B60FBB",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "I represented CMRIT at an inter-college national hackathon and missed two days of classes, dropping my attendance to 71%. Am I eligible for attendance condonation and internal exam permission?",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.7592
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 1: Merit-Cum-Means Scholarship",
+          "content": "[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.",
+          "distance": 0.8391
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.8412
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.8413
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain information about attendance condonation, internal exam permission, or specific rules related to attending classes after participating in an inter-college national hackathon. \n\nHowever, I can suggest that you contact the Campus Helpdesk Enquiry Agent or the relevant authorities for guidance on the specific policies and procedures related to your situation.",
+      "specialist_verdict": {
+        "interpretation": "Attendance condonation is allowed for students who have missed a maximum of 3 days of classes due to attending a national hackathon. However, the student has missed 2 days of classes, so they are eligible for condonation.",
+        "has_conflict": false,
+        "conflict_details": "",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain information about attendance condonation, internal exam permission, or specific rules related to attending classes after participating in an inter-college national hackathon.\n\nHowever, I can suggest that you contact the Campus Helpdesk Enquiry Agent or the relevant authorities for guidance on the specific policies and procedures related to your situation.\n\nA2A Verdict:\n{'interpretation': 'Attendance condonation is allowed for students who have missed a maximum of 3 days of classes due to attending a national hackathon. However, the student has missed 2 days of classes, so they are eligible for condonation.', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\nNote: The A2A Verdict indicates that there is no closely matching policy rule found in the indexed campus documents, and therefore, the rule regarding attendance condonation for students who have missed a national hackathon is not explicitly stated. Staff review is required to clarify this policy.",
+      "needs_human_approval": true,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T11:34:48.558084+00:00"
+  },
+  "TKT-D6CC5E": {
+    "ticket_id": "TKT-D6CC5E",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-D6CC5E",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "I represented CMRIT at an inter-college national hackathon and missed two days of classes, dropping my attendance to 71%. Am I eligible for attendance condonation and internal exam permission? [via-n8n]",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.7635
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 1: Merit-Cum-Means Scholarship",
+          "content": "[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.",
+          "distance": 0.8412
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.8494
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.8556
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain information on attendance condonation, internal exam permission, or specific rules related to attending classes after participating in an inter-college national hackathon. \n\nThe passages provided are related to computing and AI lab access, merit-cum-means scholarship, hostel curfew and gate timings, and dining hall and mess rebate. \n\nIf you could provide more context or clarify the specific policies related to attendance condonation and internal exam permission, I would be happy to try and assist you further.",
+      "specialist_verdict": {
+        "interpretation": "Attendance condonation and internal exam permission eligibility not explicitly stated in provided policies.",
+        "has_conflict": false,
+        "conflict_details": "",
+        "missing_evidence": true,
+        "missing_details": true
+      },
+      "reviewed_answer": "**Reviewed Response**\n\nAfter reviewing the provided passages, I was unable to find any information on attendance condonation and internal exam permission. The passages related to computing and AI lab access, merit-cum-means scholarship, hostel curfew and gate timings, and dining hall and mess rebate do not provide any relevant details on these specific policies.\n\n**Passages with Citations:**\n\n* [lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n* [scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.\n* [hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n* [hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n**A2A Verdict:**\n\n* {'interpretation': 'Attendance condonation and internal exam permission eligibility not explicitly stated in provided policies.', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': True, 'missing_details': True}\n\n**Staff Review Required:**\n\nDue to the lack of information on attendance condonation and internal exam permission in the provided policies, staff review is required to determine the eligibility criteria for these policies.",
+      "needs_human_approval": true,
+      "escalation_reason": "Missing Evidence: True",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T11:35:07.194698+00:00"
+  },
+  "TKT-945FA0": {
+    "ticket_id": "TKT-945FA0",
+    "status": "awaiting_human_approval",
+    "state": {
+      "ticket_id": "TKT-945FA0",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Am I eligible for attendance condonation and internal exam permission as sick?",
+      "passages": [
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.8967
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 1: Merit-Cum-Means Scholarship",
+          "content": "[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.",
+          "distance": 0.8994
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.9005
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 1: Hostel Curfew & Gate Timings",
+          "content": "[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.",
+          "distance": 0.9084
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain information about attendance condonation, internal exam permission, or sick leave. \n\nHowever, I can suggest that you refer to the [campus policy document] for the most up-to-date information on attendance condonation and internal exam permission policies.",
+      "specialist_verdict": {
+        "interpretation": "Attendance condonation and internal exam permission as sick may be considered based on individual circumstances and institutional policies.",
+        "has_conflict": false,
+        "conflict_details": "",
+        "missing_evidence": true,
+        "missing_details": "No closely matching policy rule found in indexed campus documents."
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain information about attendance condonation, internal exam permission, or sick leave.\n\nHowever, I can suggest that you refer to the [campus policy document] for the most up-to-date information on attendance condonation and internal exam permission policies.\n\nA2A Verdict:\n{'interpretation': 'Attendance condonation and internal exam permission as sick may be considered based on individual circumstances and institutional policies.', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': True, 'missing_details': 'No closely matching policy rule found in indexed campus documents.'}\n\nPassages:\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.\n\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[hostel_and_mess_rules.md | Section 1: Hostel Curfew & Gate Timings]\nFirst-year hostel residents must return by 9:30 PM on weekdays and 10:30 PM on weekends. Senior residents may enter up to 11:00 PM with biometric sign-in.\n\nNote: The provided passages do not contain any information related to attendance condonation, internal exam permission, or sick leave. Therefore, I am unable to provide a response that meets the requirements. It is recommended to refer to the [campus policy document] for the most up-to-date information on these policies.",
+      "needs_human_approval": true,
+      "escalation_reason": "Missing Evidence: No closely matching policy rule found in indexed campus documents.",
+      "human_decision": null,
+      "staff_notes": null,
+      "final_answer": ""
+    },
+    "updated_at": "2026-12-05T11:36:36.805029+00:00"
+  },
+  "TKT-911E5D": {
+    "ticket_id": "TKT-911E5D",
+    "status": "completed",
+    "state": {
+      "ticket_id": "TKT-911E5D",
+      "student_email": "izzspamzfrr@gmail.com",
+      "question": "Am I eligible for attendance condonation and internal exam permission as sick? [via-n8n]",
+      "passages": [
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 1: Computing & AI Lab Access",
+          "content": "[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.",
+          "distance": 0.9048
+        },
+        {
+          "source": "scholarship_and_fees_2026.md",
+          "section": "Section 1: Merit-Cum-Means Scholarship",
+          "content": "[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.",
+          "distance": 0.91
+        },
+        {
+          "source": "lab_and_internship_policy.md",
+          "section": "Section 2: Industry Internship NOC",
+          "content": "[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.",
+          "distance": 0.9282
+        },
+        {
+          "source": "hostel_and_mess_rules.md",
+          "section": "Section 2: Dining Hall & Mess Rebate",
+          "content": "[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+          "distance": 0.9297
+        }
+      ],
+      "draft_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain information about attendance condonation, internal exam permission, or sick leave. \n\nHowever, I can suggest that you contact the Campus Helpdesk Enquiry Agent or the relevant authorities for assistance with your query. They can provide you with accurate and up-to-date information on campus policies and procedures.",
+      "specialist_verdict": {
+        "interpretation": "No direct information about attendance condonation and internal exam permission as sick is provided.",
+        "has_conflict": false,
+        "conflict_details": "",
+        "missing_evidence": true,
+        "missing_details": true
+      },
+      "reviewed_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain information about attendance condonation, internal exam permission, or sick leave.\n\nHowever, I can suggest that you contact the Campus Helpdesk Enquiry Agent or the relevant authorities for assistance with your query. They can provide you with accurate and up-to-date information on campus policies and procedures.\n\nA2A Verdict:\n{'interpretation': 'No direct information about attendance condonation and internal exam permission as sick is provided.', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': True, 'missing_details': True}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.",
+      "needs_human_approval": false,
+      "escalation_reason": "Missing Evidence: True",
+      "human_decision": "approve",
+      "staff_notes": "yes",
+      "final_answer": "I'm unable to provide a response that meets the requirements. The passages provided do not contain information about attendance condonation, internal exam permission, or sick leave.\n\nHowever, I can suggest that you contact the Campus Helpdesk Enquiry Agent or the relevant authorities for assistance with your query. They can provide you with accurate and up-to-date information on campus policies and procedures.\n\nA2A Verdict:\n{'interpretation': 'No direct information about attendance condonation and internal exam permission as sick is provided.', 'has_conflict': False, 'conflict_details': '', 'missing_evidence': True, 'missing_details': True}\n\nPassages:\n[lab_and_internship_policy.md | Section 1: Computing & AI Lab Access]\nRegistered students can book GPU workstations for up to 3 hours per slot for coursework and capstone projects after completing lab safety induction.\n\n[scholarship_and_fees_2026.md | Section 1: Merit-Cum-Means Scholarship]\nStudents maintaining a CGPA of 8.5 or above with family income below INR 6,00,000 per year may apply for up to 50% tuition fee support.\n\n[lab_and_internship_policy.md | Section 2: Industry Internship NOC]\nStudents taking full-time internships during semester weeks must submit an offer letter and faculty advisor sign-off at least 10 working days in advance.\n\n[hostel_and_mess_rules.md | Section 2: Dining Hall & Mess Rebate]\nBreakfast is served 7:30 AM to 9:00 AM, lunch 12:30 PM to 2:00 PM, and dinner 7:30 PM to 9:00 PM. Mess rebate applies for continuous approved leave of 7 or more days.\n\n\u2014 Verified & Approved by Academic Administration (Note: yes)"
+    },
+    "updated_at": "2026-12-05T11:36:58.702094+00:00"
   }
 }

@@ -210,7 +210,7 @@
           <h2 style="font-size:1.4rem; margin-bottom:0.35rem;">Student Enquiry Portal</h2>
           <p class="sub" style="margin-bottom:1.1rem;">Sign in to ask policy questions, track staff decisions, and receive Gmail alerts.</p>
           <label for="login-student-email">Student Email</label>
-          <input id="login-student-email" type="email" value="afeefaizma@gmail.com" />
+          <input id="login-student-email" type="email" value="izzspamzfrr@gmail.com" />
           <label for="login-student-pass">Student Password (Demo: <code>student123</code>)</label>
           <input id="login-student-pass" type="password" value="student123" />
           <button class="btn-go" style="width:100%;" onclick="loginAsStudent()">Sign In to Student Portal</button>
@@ -266,7 +266,7 @@
             </div>
 
             <label for="email-input">Student Email</label>
-            <input id="email-input" type="email" value="afeefaizma@gmail.com" />
+            <input id="email-input" type="email" value="izzspamzfrr@gmail.com" />
 
             <label for="q-input">Your Policy Question</label>
             <textarea id="q-input" rows="3" placeholder="Ask any question about attendance, fees, exams, library, hostels, or scholarships..."></textarea>
@@ -379,7 +379,7 @@ Students taking full-time internships during semester weeks must submit an offer
     };
 
     function loginAsStudent() {
-      const email = document.getElementById("login-student-email").value.trim() || "afeefaizma@gmail.com";
+      const email = document.getElementById("login-student-email").value.trim() || "izzspamzfrr@gmail.com";
       const pass = document.getElementById("login-student-pass").value;
       if (pass !== "student123") {
         document.getElementById("student-login-err").textContent = "Invalid student password. Use student123.";
@@ -430,7 +430,7 @@ Students taking full-time internships during semester weeks must submit an offer
         : "Ask any question about campus rules and view verified source citations.";
 
       if (!isAdmin) {
-        document.getElementById("email-input").value = sessionStorage.getItem("studentEmail") || "afeefaizma@gmail.com";
+        document.getElementById("email-input").value = sessionStorage.getItem("studentEmail") || "izzspamzfrr@gmail.com";
         ["ask", "docs", "queue"].forEach(t => document.getElementById(`view-${t}`).classList.toggle("hidden", t !== "ask"));
       } else {
         setAdminTab("queue");
@@ -482,7 +482,7 @@ Students taking full-time internships during semester weeks must submit an offer
 
     async function submitEnquiry() {
       const btn = document.getElementById("ask-btn");
-      const student_email = document.getElementById("email-input").value.trim() || "afeefaizma@gmail.com";
+      const student_email = document.getElementById("email-input").value.trim() || "izzspamzfrr@gmail.com";
       const question = document.getElementById("q-input").value.trim();
       if (!question) return;
 
@@ -614,7 +614,7 @@ Students taking full-time internships during semester weeks must submit an offer
             div.className = "q-card";
             div.innerHTML = `
               <div class="out-head">
-                <strong>${t.ticket_id} — ${st.student_email || "afeefaizma@gmail.com"}</strong>
+                <strong>${t.ticket_id} — ${st.student_email || "izzspamzfrr@gmail.com"}</strong>
                 <span class="badge ${statusClass}">${t.status}</span>
               </div>
               <p style="font-weight:600; margin:0.35rem 0 0.2rem;">${st.question || ""}</p>
@@ -647,7 +647,7 @@ Students taking full-time internships during semester weeks must submit an offer
             card.className = "q-card";
             card.innerHTML = `
               <div class="out-head">
-                <strong>${t.ticket_id} — ${st.student_email || "afeefaizma@gmail.com"}</strong>
+                <strong>${t.ticket_id} — ${st.student_email || "izzspamzfrr@gmail.com"}</strong>
                 <span class="badge ${badgeClass}">${badgeLabel}</span>
               </div>
               <p style="font-weight:600; margin:0.35rem 0 0.25rem;">${st.question || ""}</p>

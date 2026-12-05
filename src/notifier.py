@@ -1,7 +1,7 @@
+import json
 import os
-import smtplib
-from email.message import EmailMessage
 from pathlib import Path
+from urllib import request, error
 
 
 def _load_env() -> None:
@@ -16,6 +16,26 @@ def _load_env() -> None:
         os.environ.setdefault(key.strip(), val.strip().strip('"').strip("'"))
 
 
+
+def _log_local_email(student_email: str, ticket_id: str, stage: str, question: str, answer: str, status: str) -> None:
+    import json
+    from datetime import datetime, timezone
+    from pathlib import Path
+    out = Path("data/sent_emails.jsonl")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    record = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "to": student_email,
+        "subject": f"[Campus Helpdesk] {stage} ({ticket_id})",
+        "ticket_id": ticket_id,
+        "stage": stage,
+        "status": status,
+        "question": question.replace(" [via-n8n]", ""),
+        "body": answer,
+    }
+    with out.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
 def send_ticket_email(
     to_email: str,
     ticket_id: str,
@@ -24,31 +44,39 @@ def send_ticket_email(
     answer: str,
     status: str,
 ) -> bool:
+    _log_local_email(to_email, ticket_id, stage, question, answer, status)
     _load_env()
-    smtp_user = os.getenv("SMTP_USER", "").strip()
-    smtp_pass = os.getenv("SMTP_APP_PASSWORD", "").replace(" ", "").strip()
-    recipient = (to_email or smtp_user or "afeefaizma@gmail.com").strip()
-
-    if not smtp_user or not smtp_pass or "your_16_char" in smtp_pass or not recipient:
+    if "[via-n8n]" in question:
         return False
 
-    msg = EmailMessage()
-    msg["Subject"] = f"[Campus Helpdesk • {ticket_id}] {stage}"
-    msg["From"] = f"Campus Policy Helpdesk <{smtp_user}>"
-    msg["To"] = recipient
-    msg.set_content(
-        f"Ticket ID : {ticket_id}\n"
-        f"Status    : {status}\n"
-        f"Question  : {question}\n\n"
-        f"Response / Decision:\n{answer}\n\n"
-        f"— Campus Policy & Circular Helpdesk"
+    webhook_url = os.getenv(
+        "N8N_EMAIL_WEBHOOK_URL",
+        "http://127.0.0.1:5678/webhook/campus-enquiry",
+    ).strip()
+    recipient = (to_email or "izzspamzfrr@gmail.com").strip()
+
+    payload = {
+        "student_email": recipient,
+        "question": f"{question} [via-n8n]",
+        "ticket_id": ticket_id,
+        "stage": stage,
+        "status": status,
+        "answer": answer,
+    }
+
+    req = request.Request(
+        webhook_url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
     )
 
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=10) as server:
-            server.login(smtp_user, smtp_pass)
-            server.send_message(msg)
-        return True
+        with request.urlopen(req, timeout=60) as resp:
+            return 200 <= resp.status < 300
+    except error.URLError as exc:
+        print(f"[n8n notifier] Webhook unreachable ({webhook_url}): {exc}")
+        return False
     except Exception as exc:
-        print(f"[notifier] Email skipped/failed: {exc}")
+        print(f"[n8n notifier] Error: {exc}")
         return False

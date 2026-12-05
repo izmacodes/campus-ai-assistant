@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+data/email_outbox.jsonl
+data/sent_emails.jsonl
