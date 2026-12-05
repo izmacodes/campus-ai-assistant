@@ -52,20 +52,21 @@ def _clean_email_answer(text: str) -> str:
     if not text:
         return ""
     staff_suffix = ""
-    tag = "\n\n\u2014 Verified & Approved"
-    if tag in text:
-        text, tail = text.split(tag, 1)
-        staff_suffix = tag + tail
+    if "Verified & Approved" in text:
+        pos = text.rfind("\n\n")
+        if pos != -1 and "Verified & Approved" in text[pos:]:
+            text, staff_suffix = text[:pos], text[pos:]
+    if "Response:" in text:
+        text = text.split("Response:", 1)[1].strip()
+    elif "Draft:" in text:
+        text = text.split("Draft:", 1)[1].strip()
     for marker in (
-        "\n\nA2A Verdict:",
-        "\nA2A Verdict:",
-        "\n\nPassages:",
-        "\nPassages:",
-        "\n\nNote:",
-        "\nNote:",
-        "**A2A Verdict:**",
-        "**Passages:**",
-        "**Note:**",
+        "\n\nPassages:", "\nPassages:",
+        "\n\nA2A Verdict:", "\nA2A Verdict:",
+        "\n\nSource:", "\nSource:",
+        "\n\nMissing Evidence:", "\nMissing Evidence:",
+        "\n\nNote:", "\nNote:",
+        "**A2A Verdict:**", "**Passages:**", "**Note:**",
     ):
         if marker in text:
             text = text.split(marker, 1)[0]

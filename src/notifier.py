@@ -37,24 +37,22 @@ def _clean_email_answer(text: str) -> str:
     if not text:
         return ""
     staff_suffix = ""
-    tag = "Verified & Approved"
-    if tag in text:
-        idx = text.rfind(chr(10) + chr(10))
-        if idx != -1 and tag in text[idx:]:
-            text, tail = text[:idx], text[idx:]
-            staff_suffix = tail
-    markers = (
-        chr(10) + chr(10) + "A2A Verdict:",
-        chr(10) + "A2A Verdict:",
-        chr(10) + chr(10) + "Passages:",
-        chr(10) + "Passages:",
-        chr(10) + chr(10) + "Note:",
-        chr(10) + "Note:",
-        "**A2A Verdict:**",
-        "**Passages:**",
-        "**Note:**",
-    )
-    for marker in markers:
+    if "Verified & Approved" in text:
+        pos = text.rfind("\n\n")
+        if pos != -1 and "Verified & Approved" in text[pos:]:
+            text, staff_suffix = text[:pos], text[pos:]
+    if "Response:" in text:
+        text = text.split("Response:", 1)[1].strip()
+    elif "Draft:" in text:
+        text = text.split("Draft:", 1)[1].strip()
+    for marker in (
+        "\n\nPassages:", "\nPassages:",
+        "\n\nA2A Verdict:", "\nA2A Verdict:",
+        "\n\nSource:", "\nSource:",
+        "\n\nMissing Evidence:", "\nMissing Evidence:",
+        "\n\nNote:", "\nNote:",
+        "**A2A Verdict:**", "**Passages:**", "**Note:**",
+    ):
         if marker in text:
             text = text.split(marker, 1)[0]
     return (text.strip() + staff_suffix).strip()
