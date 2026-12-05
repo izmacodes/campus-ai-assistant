@@ -46,10 +46,13 @@ def _clean_email_answer(text: str) -> str:
     elif "Draft:" in text:
         text = text.split("Draft:", 1)[1].strip()
     for marker in (
-        "\n\nPassages:", "\nPassages:",
-        "\n\nA2A Verdict:", "\nA2A Verdict:",
+        "\n\nA2A Verdict:", "\nA2A Verdict:", "A2A Verdict:",
+        "\n\nPassages:", "\nPassages:", "Passages:",
         "\n\nSource:", "\nSource:",
         "\n\nMissing Evidence:", "\nMissing Evidence:",
+        "\n\nHowever, upon reviewing",
+        "\n\nHowever, it is worth noting",
+        "\n\nStaff approval is",
         "\n\nNote:", "\nNote:",
         "**A2A Verdict:**", "**Passages:**", "**Note:**",
     ):

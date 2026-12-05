@@ -61,10 +61,13 @@ def _clean_email_answer(text: str) -> str:
     elif "Draft:" in text:
         text = text.split("Draft:", 1)[1].strip()
     for marker in (
-        "\n\nPassages:", "\nPassages:",
-        "\n\nA2A Verdict:", "\nA2A Verdict:",
+        "\n\nA2A Verdict:", "\nA2A Verdict:", "A2A Verdict:",
+        "\n\nPassages:", "\nPassages:", "Passages:",
         "\n\nSource:", "\nSource:",
         "\n\nMissing Evidence:", "\nMissing Evidence:",
+        "\n\nHowever, upon reviewing",
+        "\n\nHowever, it is worth noting",
+        "\n\nStaff approval is",
         "\n\nNote:", "\nNote:",
         "**A2A Verdict:**", "**Passages:**", "**Note:**",
     ):
@@ -160,7 +163,13 @@ def delete_doc(filename: str):
 
 @app.post("/api/enquiry")
 def create_enquiry(req: EnquiryRequest):
+    if "[via-n8n]" in (req.question or ""):
+        raise HTTPException(status_code=400, detail="Ignored n8n webhook echo")
     out = start_enquiry(question=req.question, student_email=req.student_email)
+    if isinstance(out.get("state"), dict):
+        for _k in ("final_answer", "reviewed_answer"):
+            if out["state"].get(_k):
+                out["state"][_k] = _clean_email_answer(out["state"][_k])
     out["updated_at"] = datetime.now(timezone.utc).isoformat()
     TICKETS[out["ticket_id"]] = out
     try:
@@ -189,6 +198,10 @@ def approve_ticket(ticket_id: str, req: ApprovalRequest):
         edited_answer=_clean_email_answer(req.edited_answer),
         staff_notes=req.staff_notes,
     )
+    if isinstance(out.get("state"), dict):
+        for _k in ("final_answer", "reviewed_answer"):
+            if out["state"].get(_k):
+                out["state"][_k] = _clean_email_answer(out["state"][_k])
     out["updated_at"] = datetime.now(timezone.utc).isoformat()
     TICKETS[ticket_id] = out
     save_tickets()
