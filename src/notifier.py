@@ -3,7 +3,6 @@ import os
 from pathlib import Path
 from urllib import request, error
 
-
 def _load_env() -> None:
     env_file = Path(__file__).resolve().parent.parent / ".env"
     if not env_file.exists():
@@ -14,8 +13,6 @@ def _load_env() -> None:
             continue
         key, val = line.split("=", 1)
         os.environ.setdefault(key.strip(), val.strip().strip('"').strip("'"))
-
-
 
 def _log_local_email(student_email: str, ticket_id: str, stage: str, question: str, answer: str, status: str) -> None:
     import json
@@ -36,13 +33,6 @@ def _log_local_email(student_email: str, ticket_id: str, stage: str, question: s
     with out.open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
-
-def _clean_email_answer(text: str) -> str:
-    if not text:
-        return ""
-    staff_suffix = ""
-    if "
-
 — Verified & Approved" in text:
         text, tail = text.split("
 
@@ -60,6 +50,28 @@ Passages:", "
 
 Note:", "
 Note:", "**A2A Verdict:**", "**Passages:**", "**Note:**"):
+        if marker in text:
+            text = text.split(marker, 1)[0]
+    return (text.strip() + staff_suffix).strip()
+
+def _clean_email_answer(text: str) -> str:
+    if not text:
+        return ""
+    staff_suffix = ""
+    if "\n\n— Verified & Approved" in text:
+        text, tail = text.split("\n\n— Verified & Approved", 1)
+        staff_suffix = "\n\n— Verified & Approved" + tail
+    for marker in (
+        "\n\nA2A Verdict:",
+        "\nA2A Verdict:",
+        "\n\nPassages:",
+        "\nPassages:",
+        "\n\nNote:",
+        "\nNote:",
+        "**A2A Verdict:**",
+        "**Passages:**",
+        "**Note:**",
+    ):
         if marker in text:
             text = text.split(marker, 1)[0]
     return (text.strip() + staff_suffix).strip()
