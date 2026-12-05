@@ -47,6 +47,20 @@ async def lifespan(app: FastAPI):
     save_tickets()
 
 
+
+def _clean_email_answer(text: str) -> str:
+    if not text:
+        return ""
+    staff_suffix = ""
+    if "\n\n— Verified & Approved" in text:
+        text, tail = text.split("\n\n— Verified & Approved", 1)
+        staff_suffix = "\n\n— Verified & Approved" + tail
+    for marker in ("\n\nA2A Verdict:", "\nA2A Verdict:", "\n\nPassages:", "\nPassages:", "\n\nNote:", "\nNote:"):
+        if marker in text:
+            text = text.split(marker, 1)[0]
+    return (text.strip() + staff_suffix).strip()
+
+
 app = FastAPI(title="Campus Helpdesk Multi-Agent Orchestrator", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
@@ -144,7 +158,7 @@ def create_enquiry(req: EnquiryRequest):
             ticket_id=out.get("ticket_id", "TICKET"),
             stage="Enquiry Submitted" if not _st.get("needs_human_approval") else "Escalated to Staff Review",
             question=_st.get("question") or req.question,
-            answer=_st.get("final_answer") or _st.get("reviewed_answer") or "Queued for staff verification.",
+            answer=_clean_email_answer(_st.get("final_answer")) or _st.get("reviewed_answer") or "Queued for staff verification.",
             status=out.get("status", "completed"),
         )
     except Exception:
@@ -160,7 +174,7 @@ def approve_ticket(ticket_id: str, req: ApprovalRequest):
     out = resume_enquiry(
         ticket_id=ticket_id,
         decision=req.decision,
-        edited_answer=req.edited_answer,
+        edited_answer=_clean_email_answer(req.edited_answer),
         staff_notes=req.staff_notes,
     )
     out["updated_at"] = datetime.now(timezone.utc).isoformat()
@@ -175,7 +189,7 @@ def approve_ticket(ticket_id: str, req: ApprovalRequest):
             ticket_id=ticket_id,
             stage=f"Staff Decision: {_status.upper()}",
             question=_st.get("question") or _rec.get("question") or "",
-            answer=_st.get("final_answer") or req.edited_answer or req.staff_notes or "",
+            answer=_clean_email_answer(_st.get("final_answer")) or req.edited_answer or req.staff_notes or "",
             status=_status,
         )
     except Exception:
