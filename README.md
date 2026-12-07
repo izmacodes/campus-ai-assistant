@@ -63,3 +63,13 @@ Incoming student questions are grounded against indexed institutional policy doc
                                                 │  Gmail OAuth2   │
                                                 │  Notifications  │
                                                 └─────────────────┘
+
+## Indexed Policy & Circular Documents
+- `docs/attendance_and_leave_policy.md`
+- `docs/examination_regulations.md`
+- `docs/library_access_rules.md`
+- `docs/scholarship_and_fees_2026.md`
+- `docs/fee_circular_2024.md`
+- `docs/fee_circular_2026.md`
+- `docs/hostel_and_mess_rules.md`
+- `docs/lab_and_internship_policy.md`
