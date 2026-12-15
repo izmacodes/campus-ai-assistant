@@ -303,6 +303,13 @@ def send_ticket_email(
             _record_delivery(event_key, recipient, tid, stg, st, clean_q, clean_a, ok)
             print(f"[n8n notifier] {tid} | event={event_key} | stage={stg} -> HTTP {resp.status}")
             return ok
+    except error.HTTPError as exc:
+        _record_delivery(event_key, recipient, tid, stg, st, clean_q, clean_a, False)
+        print(
+            f"[n8n notifier] EMAIL NOT SENT for {tid}: n8n answered HTTP {exc.code}. "
+            "The Gmail login has probably expired: open n8n > Credentials > Gmail account and reconnect it."
+        )
+        return False
     except error.URLError as exc:
         _record_delivery(event_key, recipient, tid, stg, st, clean_q, clean_a, False)
         print(f"[n8n notifier] Webhook unreachable ({webhook_url}) for {tid}: {exc}")

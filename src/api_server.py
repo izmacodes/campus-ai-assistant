@@ -7,10 +7,10 @@ from typing import Dict, Optional
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
 
-from src.config import DOCS_DIR, TICKETS_LOG_PATH
+from src.config import DOCS_DIR, NOTIFY_EMAIL, TICKETS_LOG_PATH
 from src.graph_workflow import resume_enquiry, start_enquiry
 from src.notifier import (
     ESCALATION_STUDENT_MSG,
@@ -171,6 +171,23 @@ def _dispatch_ticket_email(
     )
 
 
+def _notify_owner(rec: dict) -> None:
+    """Email NOTIFY_EMAIL about a new enquiry, unless the student email already went there."""
+    student = (rec["state"].get("student_email") or "").strip()
+    status_val = rec["status"]
+    already_sent = student.lower() == NOTIFY_EMAIL.lower() and status_val != "clarification_needed"
+    if not NOTIFY_EMAIL or already_sent:
+        return
+    send_ticket_email(
+        to_email=NOTIFY_EMAIL,
+        ticket_id=rec["ticket_id"],
+        stage=f"New Enquiry from {student or 'unknown'}",
+        question=rec["question"],
+        answer=rec["answer"],
+        status=status_val,
+    )
+
+
 app = FastAPI(title="Campus Helpdesk Multi-Agent Orchestrator", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
@@ -186,6 +203,31 @@ def serve_ui():
     return FileResponse(
         FRONTEND_PATH,
         headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"},
+    )
+
+
+# Another app previously served on this port may have left a service worker in the
+# browser that keeps showing its cached page. This replacement removes it.
+SERVICE_WORKER_CLEANUP_JS = """
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) await caches.delete(key);
+    await self.clients.claim();
+    const pages = await self.clients.matchAll({ type: "window" });
+    await self.registration.unregister();
+    for (const page of pages) page.navigate(page.url).catch(() => {});
+  })());
+});
+"""
+
+
+@app.get("/sw.js", include_in_schema=False)
+def remove_stale_service_worker():
+    return Response(
+        SERVICE_WORKER_CLEANUP_JS,
+        media_type="application/javascript",
+        headers={"Cache-Control": "no-store"},
     )
 
 
@@ -267,6 +309,7 @@ def create_enquiry(req: EnquiryRequest):
         })
         TICKETS[tid] = rec
         save_tickets()
+        _notify_owner(rec)
         return rec
 
     out = start_enquiry(question=q_clean, student_email=req.student_email or "izzspamzfrr@gmail.com")
@@ -279,6 +322,7 @@ def create_enquiry(req: EnquiryRequest):
         fallback_email=req.student_email or "",
         fallback_question=q_clean,
     )
+    _notify_owner(norm_out)
     return norm_out
 
 

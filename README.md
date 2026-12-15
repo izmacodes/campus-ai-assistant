@@ -14,10 +14,10 @@
 - [Overview](#overview)
 - [Features](#features)
 - [Architecture](#architecture)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
+- [Indexed Policy & Circular Documents](#indexed-policy--circular-documents)
 - [Getting Started](#getting-started)
-- [Usage & Workflow](#usage--workflow)
+- [Connecting Gmail](#connecting-gmail)
+- [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -36,7 +36,7 @@ Incoming student questions are grounded against indexed institutional policy doc
 - **A2A Policy Conflict Specialist (`:8001`):** Dedicated microservice that inspects draft answers for contradictions, missing evidence, or edge cases before release.
 - **Human-in-the-Loop (`HITL`) Staff Queue:** Escalates unverified or conflicting tickets (`awaiting_human_approval`) so administrators can edit, approve, or reject answers with audit notes.
 - **Automated Gmail Notifications (`n8n`):** Webhook-triggered workflow sending formatted status emails on enquiry escalation and final staff decision.
-- **One-Command Orchestration (`run_local.sh`):** Cleanly manages and health-checks all local microservices (`:8000`, `:8001`, `:5678`).
+- **One-Command Orchestration (`start.sh`):** Cleanly manages and health-checks all local microservices (`:8000`, `:8001`, `:5678`).
 
 ---
 
@@ -63,6 +63,7 @@ Incoming student questions are grounded against indexed institutional policy doc
                                                 │  Gmail OAuth2   │
                                                 │  Notifications  │
                                                 └─────────────────┘
+```
 
 ## Indexed Policy & Circular Documents
 - `docs/attendance_and_leave_policy.md`
@@ -73,3 +74,50 @@ Incoming student questions are grounded against indexed institutional policy doc
 - `docs/fee_circular_2026.md`
 - `docs/hostel_and_mess_rules.md`
 - `docs/lab_and_internship_policy.md`
+
+## Getting Started
+
+You need macOS with [Ollama](https://ollama.com/download), Node.js 24 or newer, and Python 3.11:
+
+```bash
+brew install node python@3.11
+```
+
+Then:
+
+```bash
+git clone https://github.com/izmacodes/campus-ai-assistant.git
+cd campus-ai-assistant
+bash start.sh
+```
+
+`start.sh` installs the Python packages, downloads the Ollama models, imports and activates the n8n workflow, and starts everything. The first run on a new computer can take 15 minutes or more because n8n has to be built. Later runs are quick.
+
+| Service | Address |
+| --- | --- |
+| Student and staff portal | http://127.0.0.1:8000 |
+| A2A policy specialist | http://127.0.0.1:8001/docs |
+| n8n | http://localhost:5678 |
+
+Stop everything with `bash start.sh stop`. After a `git pull`, run `bash start.sh` again.
+
+`.env` is created from `.env.example` on the first run. `NOTIFY_EMAIL` is the inbox that hears about every enquiry; change it to your own address, or leave it empty to turn this off.
+
+## Connecting Gmail
+
+n8n keeps the Gmail login in `~/.n8n` on your computer, not in this repository. On a computer where it is already connected, a fresh clone sends email straight away.
+
+On a new computer, connect it once:
+
+1. Open http://localhost:5678 and create the local n8n account if asked.
+2. Go to **Credentials** and open **Gmail account**.
+3. Enter the Client ID and Client Secret of a Google OAuth client (Google Cloud Console, with the Gmail API enabled and the redirect URL shown by n8n added to the client).
+4. Click **Sign in with Google**.
+
+The workflow already uses this credential, so nothing else needs changing.
+
+## Troubleshooting
+
+- **Emails stopped arriving:** look for `EMAIL NOT SENT` in `.run/api.log`. The usual cause is an expired Google login: open **Gmail account** in n8n and sign in again. Google expires logins after 7 days while the OAuth app's publishing status is *Testing*. Setting it to *In production* (Google Cloud Console > Google Auth Platform > Audience) removes that limit; reconnect once afterwards.
+- **A service did not start:** its log is in `.run/`.
+- **A port is in use:** `start.sh` names the app that is using it. Close that app and try again.

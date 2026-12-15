@@ -6,7 +6,6 @@ crew_llm = LLM(
     base_url=OLLAMA_BASE_URL,
     temperature=0,
     max_tokens=220,
-    keep_alive="15m",
 )
 
 

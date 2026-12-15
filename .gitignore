@@ -7,3 +7,5 @@ data/email_outbox.jsonl
 data/sent_emails.jsonl
 data/chroma_db/
 data/tickets_log.json
+.run/
+frontend/index.backup.html
